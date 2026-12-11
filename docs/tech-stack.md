@@ -102,7 +102,10 @@ raisetech/
 
 開発中は、次の3つを起動する。
 
+初回だけ、`.env.example` を `.env` にコピーして、`POSTGRES_PASSWORD` を自分の値に変える。
+
 ```powershell
+copy .env.example .env        # 初回のみ。パスワードを書き換える
 docker compose up -d          # PostgreSQL を起動
 cd backend; .\mvnw.cmd spring-boot:run   # Spring Boot を起動（localhost:8080）
 cd frontend; npm run dev      # 画面を起動（localhost:5173）
@@ -110,5 +113,7 @@ cd frontend; npm run dev      # 画面を起動（localhost:5173）
 
 - Maven ラッパーは、Windows の PowerShell では `.\mvnw.cmd`、macOS / Linux では `./mvnw` を使う。
 - ブラウザで `http://localhost:5173` を開くと、画面が表示される。
-- DB のパスワードなどの秘密情報は `.env` に書き、Git には入れない（`.gitignore` に追加する）。
+- DB のパスワードなどの秘密情報は `.env` に書き、Git には入れない（`.gitignore` で除外済み）。Docker と、`backend/` で起動した Spring Boot の両方が、このファイルを読む。
+- DB につながったかは、`http://localhost:8080/actuator/health` で確認できる（`db` が `UP` なら成功）。テーブルは、起動時に Flyway が `backend/src/main/resources/db/migration` の SQL から作る。
+- DB を止めるときは `docker compose stop`（データは残る）。`docker compose down -v` はデータが消えるので使わない。
 - Spring Boot の版は、実装を始めるときに Spring Initializr で最新の安定版を確認して決める（この文書では版番号を固定しない）。

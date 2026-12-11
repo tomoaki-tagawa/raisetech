@@ -1,0 +1,8 @@
+# 秘密情報（DB のパスワードなど）。見本は .env.example
+.env
+
+# 依存ライブラリ・ビルド結果
+node_modules/
+
+# ログ
+*.log

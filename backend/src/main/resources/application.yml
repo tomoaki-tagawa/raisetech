@@ -1,15 +1,36 @@
 spring:
   application:
     name: taskboard
-  autoconfigure:
-    # いまは DB につながない。DataSource・JPA（Hibernate）・Flyway の自動設定を外して、DB なしで起動できるようにしている。
-    # DB をつなぐ段階になったら、この exclude をまるごと消す（あわせて spring.datasource の設定を足す）。
-    exclude:
-      - org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration
-      - org.springframework.boot.hibernate.autoconfigure.HibernateJpaAutoConfiguration
-      - org.springframework.boot.flyway.autoconfigure.FlywayAutoConfiguration
+
+  # ルートの .env（DB 名・ユーザー・パスワード）を読む。docker-compose.yml と同じファイルを共有する。
+  # backend/ をカレントディレクトリにして起動したときに見つかる（見つからなくても起動は続ける）。
+  config:
+    import: optional:file:../.env[.properties]
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/${POSTGRES_DB:taskboard}
+    username: ${POSTGRES_USER:taskboard}
+    # パスワードだけは既定値を置かない（.env がないときは、起動時にはっきり失敗させる）
+    password: ${POSTGRES_PASSWORD}
+
+  jpa:
+    hibernate:
+      # テーブルは Flyway（db/migration の SQL）が作る。JPA は作らず、定義との食い違いだけを調べる。
+      ddl-auto: validate
+    open-in-view: false
 
 server:
   # 自分の PC からのアクセスだけを受け付ける
   address: 127.0.0.1
   port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        # ヘルスチェックだけを公開する
+        include: health
+  endpoint:
+    health:
+      # db など部品ごとの UP / DOWN は見せる（接続先などの詳細は見せない）
+      show-components: always
