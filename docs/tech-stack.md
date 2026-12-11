@@ -4,41 +4,110 @@
 
 ## 1. 技術選定
 
+バックエンドは Java + Spring Boot、画面は React（Next.js は使わない）、DB は PostgreSQL を使う。その他のツールは、この3つに合わせて選んでいる。
+
+### 1.1 バックエンド
+
 | 領域 | 採用 | 選定理由 |
 |---|---|---|
-| 画面の骨組み | HTML | Web 画面の基本。学習の土台になる |
-| 見た目 | CSS（フレームワークなし） | 角丸・影・グラデーションなど、かわいいデザインを自由に作り込める。CSS の理解も深まる |
-| 画面の動き・処理 | JavaScript（素の JavaScript、ライブラリ・フレームワークなし） | 学習目的のため、仕組みを自分で実装して理解する。ビルド作業も不要 |
-| ドラッグ&ドロップ | ブラウザ標準の Drag and Drop API | 外部ライブラリなしで実現できる。実装方法を学べる |
-| 画面とサーバーの通信 | fetch（ブラウザ標準）で REST API を呼ぶ（データは JSON） | 追加の道具が要らず、画面 → サーバーのやり取りの基本を学べる |
-| バックエンド | Node.js + Express | 画面と同じ JavaScript で書けるので、新しく覚える言語を増やさずにサーバー側の仕組みに集中できる。Express は、API の入口を少ないコードで作れる定番のフレームワーク。画面のファイルの配信も兼ねる |
-| データベース | SQLite（ライブラリは better-sqlite3） | DB サーバーを別に用意する必要がなく、1つのファイルで動くため、自分の PC だけで使うアプリに向いている。SQL・テーブル設計・トランザクションなど、DB の基本は一通り学べる |
-| フォント | OS 標準フォント（外部からは読み込まない） | 外部通信をなくし、どの環境でも見た目が変わらないようにするため。丸ゴシック系（例: Hiragino Maru Gothic ProN）を優先指定し、なければ OS 標準のゴシック体で表示する |
-| 開発環境 | VS Code + Node.js（npm）+ Git / GitHub | バージョン管理も学習範囲に含める |
+| 言語 | Java 21（長期サポート版。Eclipse Temurin） | 長期サポート版で、Spring Boot の最新版が対応している |
+| フレームワーク | Spring Boot（Spring Initializr の最新の安定版）+ Spring Web | REST API を作る、Java の標準的な選択 |
+| ビルドツール | Maven（`mvnw` ラッパーを使う） | 設定の書き方が決まっていて迷いにくい。ラッパーを使うので、Maven 自体のインストールは不要 |
+| DB アクセス | Spring Data JPA（Hibernate）+ PostgreSQL JDBC ドライバ | Spring Boot の定番。Java の項目名（`dueDate`）と DB の項目名（`due_date`）を自動で対応づけてくれる |
+| DB 構造の管理 | Flyway（SQL ファイルでテーブルを作る） | テーブル作成を SQL で書くので SQL の学習になり、変更の履歴も残る |
+| 入力チェック | Bean Validation（Spring Boot 標準） | 受け取る値の必須・文字数を、宣言で書ける |
+| テスト | JUnit 5 + Spring Boot Test + Testcontainers | 本物の PostgreSQL（Docker）を使って、API と DB の動きをテストできる |
 
-### 採用しなかったもの
+### 1.2 画面（フロントエンド）
+
+| 領域 | 採用 | 選定理由 |
+|---|---|---|
+| UI ライブラリ | React + TypeScript | 画面を部品（コンポーネント）に分けて作れる。TypeScript で、API とやり取りする値の型の間違いを早く見つけられる |
+| 開発・ビルド | Vite | React の開発サーバーとビルドを、少ない設定で使える（Node.js 上で動く） |
+| 画面の形 | 1画面のみの SPA。Next.js は使わない | 画面は1つで、サーバー側での描画やページ遷移が要らないため |
+| サーバーとの通信 | fetch（ブラウザ標準）で REST API を呼ぶ（データは JSON）。開発中は Vite のプロキシで `/api` を Spring Boot へ中継する | 追加の道具が要らない。プロキシを使うので、開発中の CORS 設定を省ける |
+| ドラッグ&ドロップ | ブラウザ標準の Drag and Drop API を React から使う（ライブラリなし） | 仕組みを自分で実装して学ぶため。`mock/` のコードの考え方を流用できる |
+| 見た目 | 素の CSS（フレームワークなし）。`mock/style.css` を流用 | かわいいデザインを自由に作り込める。モックのデザインをそのまま使える |
+| フォント | OS 標準フォント（外部からは読み込まない） | 外部通信をなくし、どの環境でも見た目が変わらないようにするため。丸ゴシック系（例: Hiragino Maru Gothic ProN）を優先指定し、なければ OS 標準のゴシック体で表示する |
+| テスト（任意） | Vitest + React Testing Library | Vite と相性が良い |
+
+### 1.3 データベースと開発環境
+
+| 領域 | 採用 | 選定理由 |
+|---|---|---|
+| データベース | PostgreSQL（公式 Docker イメージの最新の安定版） | 実務で広く使われている。SQL・テーブル設計・トランザクションなど、DB の基本を一通り学べる |
+| DB の起動 | Docker Desktop + Docker Compose（`docker-compose.yml`） | コマンド1つで起動・削除でき、PC に PostgreSQL を直接入れずに済む。他の PC でも同じ環境を作れる |
+| エディター | VS Code（Extension Pack for Java、ESLint など） | 現在使っているエディターのまま、Java も React も扱える |
+| バージョン管理 | Git / GitHub | バージョン管理も学習範囲に含める |
+
+### 1.4 採用しなかったもの
 
 | 候補 | 見送った理由 |
 |---|---|
-| React / Vue などのフレームワーク | 学習の最初に、素の JavaScript で仕組みを理解したいため |
-| ドラッグ&ドロップ用ライブラリ（SortableJS など） | 実装の仕組みを学ぶことが目的のため |
+| Next.js | 利用者が指定した対象外の選択。1画面のアプリで、サーバー側での描画やページ遷移も要らないため |
+| Node.js + Express（バックエンド） | バックエンドは Java + Spring Boot で学ぶことにしたため |
+| SQLite | 実務でよく使われる PostgreSQL を学ぶことにしたため |
 | localStorage（ブラウザ内の保存領域） | 当初の案。サーバーと DB を学ぶという目的に合わないため |
-| PostgreSQL / MySQL | DB サーバーのインストールと管理が必要になり、1人用のアプリには大がかりなため。まず SQLite で DB の基本を学び、必要になったら移行を検討する |
-| ORM（Prisma など、SQL を自動で作ってくれる道具） | SQL を自分で書いて理解することが目的のため |
+| MyBatis / JdbcTemplate | Spring Boot では JPA が標準で、解説も多いため。SQL は Flyway のテーブル作成で書いて学ぶ |
+| Gradle | Maven のほうが設定の書き方が決まっていて、迷いにくいため（Gradle でも作れる） |
+| Redux などの状態管理ライブラリ | 画面は1つで、状態も少ないため。React 標準の機能で足りる |
+| UI ライブラリ（MUI など） | 独自のかわいいデザインを作るため |
+| ドラッグ&ドロップ用ライブラリ（dnd-kit など） | 実装の仕組みを学ぶことが目的のため |
 
 ## 2. システム構成
 
-自分の PC の中で、ブラウザ・サーバー・DB の3つが動く。ブラウザはサーバーに依頼（API）を送り、サーバーだけが DB を読み書きする。ブラウザは DB に直接触れない。
+自分の PC の中で、ブラウザ・Spring Boot・PostgreSQL（Docker コンテナ）の3つが動く。ブラウザは Spring Boot に依頼（API）を送り、Spring Boot だけが DB を読み書きする。ブラウザは DB に直接触れない。
 
 ```mermaid
 flowchart LR
     subgraph PC["自分の PC"]
-        Browser["ブラウザ<br/>HTML / CSS / JavaScript<br/>（画面の表示と操作）"]
-        Server["サーバー<br/>Node.js + Express<br/>（API・画面ファイルの配信）"]
-        DB[("DB<br/>SQLite<br/>（1つのファイル）")]
+        Browser["ブラウザ<br/>React + TypeScript<br/>（画面の表示と操作）"]
+        Vite["Vite 開発サーバー<br/>（画面ファイルの配信<br/>/api を Spring Boot へ中継）"]
+        Server["Spring Boot<br/>Java 21<br/>（REST API）"]
+        subgraph Docker["Docker"]
+            DB[("PostgreSQL")]
+        end
     end
 
-    Browser -- "API を呼ぶ（fetch / JSON）" --> Server
-    Server -- "結果を返す（JSON）" --> Browser
-    Server -- "SQL で読み書き" --> DB
+    Browser -- "画面を開く（localhost:5173）" --> Vite
+    Browser -- "API を呼ぶ（fetch / JSON）" --> Vite
+    Vite -- "/api を中継（localhost:8080）" --> Server
+    Server -- "SQL で読み書き（JPA）" --> DB
 ```
+
+## 3. 開発環境の準備
+
+このPCには、Node.js（v24）・npm・Git・VS Code が入っている。次の2つを追加で入れる。
+
+| 道具 | インストール（PowerShell） | 確認 |
+|---|---|---|
+| JDK 21 | `winget install EclipseAdoptium.Temurin.21.JDK` | `java -version` |
+| Docker Desktop | `winget install Docker.DockerDesktop` | `docker --version` |
+
+- Maven は、プロジェクトに入る `mvnw`（ラッパー）を使うので、別にインストールしない。
+- Docker Desktop を Windows で使うには WSL2 が必要。インストール時に案内が出る。再起動が必要になることがある。
+- Docker Desktop は、個人の学習目的なら無料で使える。会社などの組織で使う場合は、ライセンスの条件を確認する。
+- インストール後は、PowerShell を開き直してから、確認のコマンドを実行する。
+
+## 4. フォルダー構成（案）と起動の流れ
+
+```
+raisetech/
+├── backend/            Spring Boot（Java）
+├── frontend/           React + TypeScript + Vite
+├── docker-compose.yml  PostgreSQL
+├── mock/               画面モック（HTML / CSS / JavaScript）。React 化するときの見本
+└── docs/               設計書
+```
+
+開発中は、次の3つを起動する。
+
+```powershell
+docker compose up -d          # PostgreSQL を起動
+cd backend; ./mvnw spring-boot:run   # Spring Boot を起動（localhost:8080）
+cd frontend; npm run dev      # 画面を起動（localhost:5173）
+```
+
+- ブラウザで `http://localhost:5173` を開くと、画面が表示される。
+- DB のパスワードなどの秘密情報は `.env` に書き、Git には入れない（`.gitignore` に追加する）。
+- Spring Boot の版は、実装を始めるときに Spring Initializr で最新の安定版を確認して決める（この文書では版番号を固定しない）。
