@@ -104,10 +104,11 @@ raisetech/
 
 ```powershell
 docker compose up -d          # PostgreSQL を起動
-cd backend; ./mvnw spring-boot:run   # Spring Boot を起動（localhost:8080）
+cd backend; .\mvnw.cmd spring-boot:run   # Spring Boot を起動（localhost:8080）
 cd frontend; npm run dev      # 画面を起動（localhost:5173）
 ```
 
+- Maven ラッパーは、Windows の PowerShell では `.\mvnw.cmd`、macOS / Linux では `./mvnw` を使う。
 - ブラウザで `http://localhost:5173` を開くと、画面が表示される。
 - DB のパスワードなどの秘密情報は `.env` に書き、Git には入れない（`.gitignore` に追加する）。
 - Spring Boot の版は、実装を始めるときに Spring Initializr で最新の安定版を確認して決める（この文書では版番号を固定しない）。

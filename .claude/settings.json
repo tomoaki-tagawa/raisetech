@@ -60,7 +60,9 @@
       "PowerShell(docker compose logs*)",
       "PowerShell(docker compose up*)",
       "PowerShell(docker compose stop*)",
-      "PowerShell(.\\mvnw *)"
+      "PowerShell(.\\mvnw *)",
+      "PowerShell(.\\mvnw.cmd *)",
+      "PowerShell(mvnw.cmd *)"
     ],
     "ask": [
       "Bash(git checkout*)",

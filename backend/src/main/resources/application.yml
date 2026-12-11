@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: taskboard
+  autoconfigure:
+    # いまは DB につながない。DataSource・JPA（Hibernate）・Flyway の自動設定を外して、DB なしで起動できるようにしている。
+    # DB をつなぐ段階になったら、この exclude をまるごと消す（あわせて spring.datasource の設定を足す）。
+    exclude:
+      - org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration
+      - org.springframework.boot.hibernate.autoconfigure.HibernateJpaAutoConfiguration
+      - org.springframework.boot.flyway.autoconfigure.FlywayAutoConfiguration
+
+server:
+  # 自分の PC からのアクセスだけを受け付ける
+  address: 127.0.0.1
+  port: 8080
