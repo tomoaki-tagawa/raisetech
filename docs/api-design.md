@@ -1,0 +1,60 @@
+# API設計
+
+> 要件定義書の一部。全体像は [requirements.md](requirements.md) を参照。テーブルの詳細は [db-design.md](db-design.md) を参照。
+
+## 1. API 一覧
+
+画面とサーバーのやり取りは、JSON を使った REST API で行う。
+
+| No. | メソッドと URL | 内容 | 対応する機能 |
+|---|---|---|---|
+| A1 | `GET /api/cards` | 全カードを取得する（画面の起動時に呼ぶ） | F6 |
+| A2 | `POST /api/cards` | カードを1枚追加する。指定した列の末尾に入る | F1 |
+| A3 | `DELETE /api/cards/:id` | カードを1枚削除する。残ったカードの順番は詰める | F2 |
+| A4 | `PATCH /api/cards/:id/move` | カードを、指定した列の指定した位置へ移動する。同じ列内の移動も同じ API を使う | F3, F4 |
+| A5 | `POST /api/columns/:status/sort` | 指定した列のカードを、指定した基準で並べ替えて保存する | F5 |
+
+- A4 は、移動元と移動先の列の `position` をまとめて書き換える。途中で失敗したときに中途半端にならないよう、1つのトランザクションで行う。
+- A5 の基準は `priority`（優先度順）/ `dueDate`（期限順）/ `title`（タイトル順）/ `createdAt`（追加順）。
+- 失敗したときは、エラーの内容を JSON で返す。画面はそれを見て、分かりやすいメッセージを出す。
+
+画面とやり取りするカードの JSON の例（A1 の結果の一部）:
+
+```json
+{
+  "cards": [
+    {
+      "id": 1,
+      "title": "英単語を覚える",
+      "description": "Unit 3 の20語",
+      "priority": "high",
+      "dueDate": "2026-12-20",
+      "status": "todo",
+      "position": 0,
+      "createdAt": "2026-12-11T10:00:00"
+    }
+  ]
+}
+```
+
+- API の中の項目名は、JavaScript の慣習に合わせて `dueDate` / `createdAt` とする。DB の `due_date` / `created_at` とは、サーバーが変換する。
+
+## 2. 処理の流れの例（カードを別の列へ移動する）
+
+```mermaid
+sequenceDiagram
+    actor User as 利用者
+    participant B as ブラウザ
+    participant S as サーバー
+    participant D as DB
+
+    User->>B: カードを別の列へドラッグして離す
+    B->>S: PATCH /api/cards/3/move（移動先の列と位置）
+    S->>D: トランザクション開始
+    S->>D: 移動先の列の順番をあける
+    S->>D: カードの列と位置を更新する
+    S->>D: 移動元の列の順番を詰める
+    D-->>S: コミット（確定）
+    S-->>B: 更新後のカードを返す
+    B-->>User: 画面を更新して表示する
+```
