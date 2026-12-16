@@ -62,7 +62,21 @@
       "PowerShell(docker compose stop*)",
       "PowerShell(.\\mvnw *)",
       "PowerShell(.\\mvnw.cmd *)",
-      "PowerShell(mvnw.cmd *)"
+      "PowerShell(mvnw.cmd *)",
+      "Bash(gh issue create*)",
+      "Bash(gh issue list*)",
+      "Bash(gh issue view*)",
+      "Bash(gh pr create*)",
+      "Bash(gh pr list*)",
+      "Bash(gh pr view*)",
+      "Bash(gh pr diff*)",
+      "PowerShell(gh issue create*)",
+      "PowerShell(gh issue list*)",
+      "PowerShell(gh issue view*)",
+      "PowerShell(gh pr create*)",
+      "PowerShell(gh pr list*)",
+      "PowerShell(gh pr view*)",
+      "PowerShell(gh pr diff*)"
     ],
     "ask": [
       "Bash(git checkout*)",
@@ -81,7 +95,11 @@
       "PowerShell(docker compose down*)",
       "PowerShell(docker compose exec*)",
       "PowerShell(docker exec*)",
-      "PowerShell(docker run*)"
+      "PowerShell(docker run*)",
+      "Bash(gh pr merge*)",
+      "Bash(gh api*)",
+      "PowerShell(gh pr merge*)",
+      "PowerShell(gh api*)"
     ],
     "deny": [
       "Bash(rm *)",
@@ -149,7 +167,13 @@
       "PowerShell(git push * -f*)",
       "PowerShell(git push --delete*)",
       "PowerShell(git stash drop*)",
-      "PowerShell(git stash clear*)"
+      "PowerShell(git stash clear*)",
+      "Bash(git push origin main*)",
+      "Bash(git push origin HEAD:main*)",
+      "Bash(gh pr merge * --admin*)",
+      "PowerShell(git push origin main*)",
+      "PowerShell(git push origin HEAD:main*)",
+      "PowerShell(gh pr merge * --admin*)"
     ]
   }
 }
