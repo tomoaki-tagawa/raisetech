@@ -3,6 +3,7 @@
 
 # 依存ライブラリ・ビルド結果
 node_modules/
+frontend/dist/
 
 # ログ
 *.log

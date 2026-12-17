@@ -100,9 +100,9 @@ raisetech/
 └── docs/               設計書
 ```
 
-開発中は、次の3つを起動する。
+開発中は、次の3つを起動する（Spring Boot と画面は、それぞれ別のターミナルで）。
 
-初回だけ、`.env.example` を `.env` にコピーして、`POSTGRES_PASSWORD` を自分の値に変える。
+初回だけ、`.env.example` を `.env` にコピーして `POSTGRES_PASSWORD` を自分の値に変え、`frontend/` で `npm install` を実行する。
 
 ```powershell
 copy .env.example .env        # 初回のみ。パスワードを書き換える

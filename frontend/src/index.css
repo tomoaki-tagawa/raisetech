@@ -1,0 +1,192 @@
+/* ===== 色・形の部品 ===== */
+:root {
+  --text: #4a3b52;
+  --text-sub: #7a6a84;
+  --white: #ffffff;
+
+  --pink: #ff9ec7;
+  --pink-deep: #e0649c;
+
+  --col-todo-bg: #ffe0ee;
+  --col-todo-border: #ffb3d4;
+  --col-doing-bg: #dff1ff;
+  --col-doing-border: #9fd3f7;
+  --col-done-bg: #dcf7e8;
+  --col-done-border: #8fdcb2;
+
+  --badge-high-bg: #ff8fab;
+  --badge-high-text: #5c0f2b;
+  --badge-medium-bg: #ffe27a;
+  --badge-medium-text: #5a4500;
+  --badge-low-bg: #a5dcff;
+  --badge-low-text: #0b3a5a;
+
+  --radius-card: 20px;
+  --radius-column: 28px;
+  --shadow-soft: 0 6px 16px rgba(160, 110, 170, 0.18);
+
+  /* 外部フォントは使わない */
+  --font: "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", "BIZ UDPGothic",
+    "Yu Gothic UI", "Meiryo", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font);
+  color: var(--text);
+  background: linear-gradient(135deg, #ffe3f0 0%, #eadcff 50%, #d9f7ee 100%);
+  background-attachment: fixed;
+}
+
+/* ===== ヘッダー ===== */
+.app-header {
+  position: relative;
+  text-align: center;
+  padding: 24px 16px 8px;
+}
+
+.app-title {
+  margin: 0;
+  font-size: 32px;
+  letter-spacing: 0.08em;
+  color: var(--pink-deep);
+  text-shadow: 2px 2px 0 #fff, 4px 4px 0 rgba(255, 158, 199, 0.35);
+}
+
+.deco {
+  position: absolute;
+  font-size: 28px;
+  pointer-events: none;
+}
+.deco-1 { top: 18px; left: 12%; }
+.deco-2 { top: 40px; right: 14%; font-size: 34px; }
+.deco-3 { top: 10px; right: 30%; font-size: 22px; }
+
+/* ===== 読み込み中・エラー ===== */
+.message {
+  text-align: center;
+  color: var(--text-sub);
+}
+
+.error-banner {
+  max-width: 720px;
+  margin: 16px auto 0;
+  padding: 10px 16px;
+  background: #fff0f5;
+  border: 2px solid var(--pink);
+  border-radius: 999px;
+  color: #7a1f4b;
+  font-size: 14px;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+}
+
+/* ===== ボード（3列を横並び。狭い画面では横スクロール） ===== */
+.board {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  padding: 16px 24px 32px;
+  overflow-x: auto;
+}
+
+.column {
+  flex: 1 0 300px;
+  min-width: 300px;
+  padding: 14px;
+  border: 3px solid var(--col-todo-border);
+  border-radius: var(--radius-column);
+  background: var(--col-todo-bg);
+  box-shadow: var(--shadow-soft);
+}
+.column-doing { background: var(--col-doing-bg); border-color: var(--col-doing-border); }
+.column-done  { background: var(--col-done-bg);  border-color: var(--col-done-border); }
+
+.column-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-size: 20px;
+}
+
+.count {
+  display: inline-block;
+  min-width: 26px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--white);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ===== カード ===== */
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 140px;
+  max-height: calc(100vh - 230px);
+  padding: 4px;
+  overflow-y: auto;
+  border-radius: 20px;
+}
+
+.card {
+  padding: 12px 14px;
+  border-radius: var(--radius-card);
+  background: var(--white);
+  box-shadow: var(--shadow-soft);
+}
+
+.badge {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 2px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: bold;
+}
+.badge-high   { background: var(--badge-high-bg);   color: var(--badge-high-text); }
+.badge-medium { background: var(--badge-medium-bg); color: var(--badge-medium-text); }
+.badge-low    { background: var(--badge-low-bg);    color: var(--badge-low-text); }
+
+.card-title {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.card-desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  margin: 6px 0 0;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-sub);
+}
+
+.card-due {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--text-sub);
+}
+
+/* 空の列 */
+.empty {
+  padding: 28px 12px;
+  border: 2px dashed rgba(160, 110, 170, 0.4);
+  border-radius: var(--radius-card);
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-sub);
+}
+.empty-icon { display: block; margin-bottom: 6px; font-size: 32px; }

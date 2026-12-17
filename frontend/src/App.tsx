@@ -1,0 +1,64 @@
+import { useEffect, useState } from 'react';
+import { fetchCards } from './api';
+import { Column } from './components/Column';
+import type { Card, Status } from './types';
+
+const COLUMNS: { status: Status; title: string }[] = [
+  { status: 'todo', title: '💗 未着手' },
+  { status: 'doing', title: '💫 作業中' },
+  { status: 'done', title: '🌿 完了' },
+];
+
+export function App() {
+  // state：変わると、React が画面を描き直してくれる値
+  const [cards, setCards] = useState<Card[]>([]);
+  const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading');
+
+  // 画面を開いたときに1回、カードを取ってくる
+  useEffect(() => {
+    const controller = new AbortController();
+    fetchCards(controller.signal)
+      .then((result) => {
+        setCards(result);
+        setState('ready');
+      })
+      .catch((error: unknown) => {
+        if (controller.signal.aborted) return; // 自分で中断したときは、エラーにしない
+        console.error(error);
+        setState('error');
+      });
+    return () => controller.abort();
+  }, []);
+
+  return (
+    <>
+      <header className="app-header">
+        <span className="deco deco-1" aria-hidden="true">✨</span>
+        <span className="deco deco-2" aria-hidden="true">💖</span>
+        <span className="deco deco-3" aria-hidden="true">⭐</span>
+        <h1 className="app-title">かわいいタスクボード</h1>
+      </header>
+
+      {state === 'loading' && <p className="message">よみこみ中…</p>}
+
+      {state === 'error' && (
+        <p className="error-banner" role="alert">
+          🥺 サーバーにつながりませんでした。しばらくしてからもう一度ためしてね。
+        </p>
+      )}
+
+      {state === 'ready' && (
+        <main className="board">
+          {COLUMNS.map(({ status, title }) => (
+            <Column
+              key={status}
+              status={status}
+              title={title}
+              cards={cards.filter((card) => card.status === status)}
+            />
+          ))}
+        </main>
+      )}
+    </>
+  );
+}
