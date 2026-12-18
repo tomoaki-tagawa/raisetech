@@ -3,6 +3,9 @@ package com.example.taskboard.card;
 import java.time.Instant;
 import java.time.LocalDate;
 
+import org.hibernate.annotations.Generated;
+import org.hibernate.generator.EventType;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -42,11 +45,23 @@ public class Card {
 	private Integer position;
 
 	// 世界共通の「ある瞬間」。日本時間への変換は、返すときに行う
+	// 値は DB（now()）が入れる。@Generated は、INSERT のあとに DB から読み直して Java 側にも入れる指定
+	@Generated(event = EventType.INSERT)
 	@Column(nullable = false, insertable = false, updatable = false)
 	private Instant createdAt;
 
 	// JPA が Entity を作るときに使う、引数なしのコンストラクター
 	protected Card() {
+	}
+
+	// 新しいカードを作るとき用。id と createdAt は DB が決める
+	public Card(String title, String description, String priority, LocalDate dueDate, String status, Integer position) {
+		this.title = title;
+		this.description = description;
+		this.priority = priority;
+		this.dueDate = dueDate;
+		this.status = status;
+		this.position = position;
 	}
 
 	public Long getId() {
