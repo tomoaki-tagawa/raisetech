@@ -32,4 +32,16 @@ public class CardService {
 				.map(CardResponse::from)
 				.toList();
 	}
+
+	// 指定した列の末尾にカードを1枚追加する。「末尾を調べる → 保存」を1つの処理にまとめる
+	@Transactional
+	public CardResponse create(CreateCardRequest request) {
+		// 省略された値は、ここで初期値にする
+		String priority = request.priority() != null ? request.priority() : "medium";
+		String status = request.status() != null ? request.status() : "todo";
+
+		Card card = new Card(request.title(), request.description(), priority, request.dueDate(),
+				status, cardRepository.nextPosition(status));
+		return CardResponse.from(cardRepository.saveAndFlush(card));
+	}
 }

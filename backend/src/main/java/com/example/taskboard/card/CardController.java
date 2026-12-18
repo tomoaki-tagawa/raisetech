@@ -2,9 +2,15 @@ package com.example.taskboard.card;
 
 import java.util.List;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+
+import jakarta.validation.Valid;
 
 /**
  * /api/cards へのリクエストを受け付ける係。
@@ -23,6 +29,13 @@ public class CardController {
 	@GetMapping
 	public CardListResponse getCards() {
 		return new CardListResponse(cardService.findAll());
+	}
+
+	// POST /api/cards が来たら、このメソッドが動く。@Valid で、入力のルールを先に検査する
+	@PostMapping
+	@ResponseStatus(HttpStatus.CREATED)
+	public CardResponse createCard(@Valid @RequestBody CreateCardRequest request) {
+		return cardService.create(request);
 	}
 
 	// 返す JSON のいちばん外側： { "cards": [ ... ] }

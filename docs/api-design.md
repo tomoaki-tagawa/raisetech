@@ -40,6 +40,33 @@
 
 - API の中の項目名は、JavaScript の慣習に合わせて `dueDate` / `createdAt` とする。DB の `due_date` / `created_at` とは、Spring Boot（JPA）が自動で対応づける。
 
+### A2 カードの登録（`POST /api/cards`）の詳細
+
+リクエスト（JSON）:
+
+```json
+{ "title": "牛乳を買う", "description": "低脂肪", "priority": "high", "dueDate": "2026-12-20", "status": "todo" }
+```
+
+| 項目 | 必須 | ルール | 省略したとき |
+|---|---|---|---|
+| title | ○ | 空・空白だけは不可、最大50文字 | エラー |
+| description | | 最大500文字 | なし（null） |
+| priority | | `high` / `medium` / `low` | `medium` |
+| dueDate | | `YYYY-MM-DD` | なし（null） |
+| status | | `todo` / `doing` / `done`（追加先の列） | `todo` |
+
+- 成功したら **201 Created**。作ったカード1枚を、A1 と同じ形で返す。`id`、`position`、`createdAt` はサーバーが決める（送られても無視する）。
+- `position` は、指定した列の末尾（その列の最大 + 1。空の列は 0）。
+- 失敗したら **400 Bad Request**。次の形の JSON を返す。
+
+```json
+{ "message": "入力内容を確認してください", "errors": [ { "field": "title", "message": "タイトルは必須です" } ] }
+```
+
+- 入力のルール違反（必須、文字数、決まった値）は `errors` に項目ごとに入る。JSON が壊れている、日付の書式が違うなど、読み取れない場合は `message` のみで `errors` は空。
+- チェックは3段階: ① API の入口（Bean Validation。`CreateCardRequest`）、② Service で省略値を補う、③ DB の制約（最後の砦）。エラーの JSON への整形は `ApiExceptionHandler` が行う。
+
 ## 2. 処理の流れの例（カードを別の列へ移動する）
 
 ```mermaid
