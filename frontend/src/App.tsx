@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { fetchCards } from './api';
+import { AddCardDialog } from './components/AddCardDialog';
 import { Column } from './components/Column';
 import type { Card, Status } from './types';
 
@@ -13,6 +14,8 @@ export function App() {
   // state：変わると、React が画面を描き直してくれる値
   const [cards, setCards] = useState<Card[]>([]);
   const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading');
+  // 追加フォームを開いている列（null なら閉じている）
+  const [addingTo, setAddingTo] = useState<Status | null>(null);
 
   // 画面を開いたときに1回、カードを取ってくる
   useEffect(() => {
@@ -55,10 +58,22 @@ export function App() {
               status={status}
               title={title}
               cards={cards.filter((card) => card.status === status)}
+              onAdd={setAddingTo}
             />
           ))}
         </main>
       )}
+
+      <AddCardDialog
+        status={addingTo}
+        columnTitle={COLUMNS.find((column) => column.status === addingTo)?.title ?? ''}
+        onClose={() => setAddingTo(null)}
+        onCreated={(card) => {
+          // API が返したカードを、末尾に足す（画面全体は読み直さない）
+          setCards((current) => [...current, card]);
+          setAddingTo(null);
+        }}
+      />
     </>
   );
 }
