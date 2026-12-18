@@ -12,3 +12,15 @@ export type Card = {
   position: number;
   createdAt: string; // 例: "2026-12-16T14:20:11+09:00"
 };
+
+// 追加フォームから API に送る内容（backend の CreateCardRequest.java と同じ項目）
+export type NewCard = {
+  title: string;
+  description: string | null;
+  priority: Priority;
+  dueDate: string | null;
+  status: Status;
+};
+
+// API が 400 で返す、項目ごとのエラー
+export type FieldError = { field: string; message: string };

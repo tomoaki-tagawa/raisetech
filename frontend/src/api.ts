@@ -1,4 +1,4 @@
-import type { Card } from './types';
+import type { Card, FieldError, NewCard } from './types';
 
 // バックエンドから、全部のカードを取ってくる
 export async function fetchCards(signal: AbortSignal): Promise<Card[]> {
@@ -9,4 +9,30 @@ export async function fetchCards(signal: AbortSignal): Promise<Card[]> {
   }
   const body: { cards: Card[] } = await response.json();
   return body.cards;
+}
+
+// 入力のルール違反（400）。項目ごとのメッセージを持つ
+export class ValidationError extends Error {
+  readonly errors: FieldError[];
+  constructor(message: string, errors: FieldError[]) {
+    super(message);
+    this.errors = errors;
+  }
+}
+
+// カードを1枚追加する。成功したら、サーバーが作ったカード（id や position 入り）を返す
+export async function createCard(newCard: NewCard): Promise<Card> {
+  const response = await fetch('/api/cards', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(newCard),
+  });
+  if (response.status === 400) {
+    const body: { message: string; errors: FieldError[] } = await response.json();
+    throw new ValidationError(body.message, body.errors);
+  }
+  if (!response.ok) {
+    throw new Error(`POST /api/cards が失敗しました: ${response.status}`);
+  }
+  return response.json();
 }
