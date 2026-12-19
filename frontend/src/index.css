@@ -6,6 +6,7 @@
 
   --pink: #ff9ec7;
   --pink-deep: #e0649c;
+  --purple: #b69cf2;
 
   --col-todo-bg: #ffe0ee;
   --col-todo-border: #ffb3d4;
@@ -406,3 +407,34 @@ body {
   font-size: 16px;
   cursor: pointer;
 }
+
+/* ===== 並び替えメニュー ===== */
+.sort-wrap { position: relative; }
+
+.sort-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  min-width: 150px;
+  padding: 8px;
+  border: 2px solid var(--purple);
+  border-radius: 18px;
+  background: var(--white);
+  box-shadow: var(--shadow-lift);
+}
+
+.sort-menu button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+.sort-menu button:hover { background: #f1e8ff; }

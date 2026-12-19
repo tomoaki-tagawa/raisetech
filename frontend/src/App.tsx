@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { fetchCards, moveCard, NotFoundError } from './api';
+import { fetchCards, moveCard, NotFoundError, sortColumn } from './api';
 import { AddCardDialog } from './components/AddCardDialog';
 import { Column } from './components/Column';
 import { DeleteCardDialog } from './components/DeleteCardDialog';
 import { moveInList } from './moveCard';
-import type { Card, Status } from './types';
+import type { Card, SortKey, Status } from './types';
 
 const COLUMNS: { status: Status; title: string }[] = [
   { status: 'todo', title: '💗 未着手' },
@@ -52,6 +52,26 @@ export function App() {
           ? '🥺 このカードは見つかりませんでした。ページを読み込み直してね。'
           : '🥺 サーバーにつながらず、カードを動かせませんでした。もとの位置にもどしたよ。',
       );
+    } finally {
+      movingRef.current = false;
+      setMoving(false);
+    }
+  }
+
+  // 並び替えが選ばれたとき。先回りはせず、サーバーが並べた結果を、その列だけに反映する
+  async function handleSort(status: Status, by: SortKey) {
+    if (movingRef.current) return;
+    if (cards.filter((card) => card.status === status).length < 2) return; // 動かすものがない
+    movingRef.current = true;
+    setMoving(true);
+    setMoveError(null);
+    try {
+      const sorted = await sortColumn(status, by);
+      const updated = new Map(sorted.map((card) => [card.id, card]));
+      setCards((current) => current.map((card) => updated.get(card.id) ?? card));
+    } catch (error) {
+      console.error(error);
+      setMoveError('🥺 サーバーにつながらず、並び替えできませんでした。');
     } finally {
       movingRef.current = false;
       setMoving(false);
@@ -114,6 +134,7 @@ export function App() {
               locked={moving}
               onAdd={setAddingTo}
               onDelete={setDeletingCard}
+              onSort={handleSort}
               onDragStart={(card) => setDraggingId(card.id)}
               onDragEnd={() => setDraggingId(null)}
               onMove={handleMove}
