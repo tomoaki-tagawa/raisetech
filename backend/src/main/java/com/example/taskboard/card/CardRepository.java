@@ -1,5 +1,7 @@
 package com.example.taskboard.card;
 
+import java.util.List;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -20,4 +22,7 @@ public interface CardRepository extends JpaRepository<Card, Long> {
 	@Modifying
 	@Query("update Card c set c.position = c.position - 1 where c.status = :status and c.position > :position")
 	void closeGap(@Param("status") String status, @Param("position") int position);
+
+	// 指定した列のカードを、順番どおりに取る（position が同じなら id の順）
+	List<Card> findByStatusOrderByPositionAscIdAsc(String status);
 }

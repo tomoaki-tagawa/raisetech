@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
-import { fetchCards } from './api';
+import { useEffect, useRef, useState } from 'react';
+import { fetchCards, moveCard, NotFoundError } from './api';
 import { AddCardDialog } from './components/AddCardDialog';
 import { Column } from './components/Column';
 import { DeleteCardDialog } from './components/DeleteCardDialog';
+import { moveInList } from './moveCard';
 import type { Card, Status } from './types';
 
 const COLUMNS: { status: Status; title: string }[] = [
@@ -19,6 +20,43 @@ export function App() {
   const [addingTo, setAddingTo] = useState<Status | null>(null);
   // 削除を確認中のカード（null なら閉じている）
   const [deletingCard, setDeletingCard] = useState<Card | null>(null);
+
+  // いまつかんでいるカードの id（なければ null）
+  const [draggingId, setDraggingId] = useState<number | null>(null);
+  // 移動を保存している最中か。state は画面用、ref は「今すぐ」の二重実行を防ぐ用
+  const [moving, setMoving] = useState(false);
+  const movingRef = useRef(false);
+  // 移動に失敗したときのメッセージ（null なら出さない）
+  const [moveError, setMoveError] = useState<string | null>(null);
+
+  // カードを離したとき。先に画面を動かし、保存に失敗したら元に戻す
+  async function handleMove(cardId: number, status: Status, index: number) {
+    setDraggingId(null); // 動かすと元のカードが作り直されて、dragend が届かないことがあるので、ここでも消す
+    if (movingRef.current) return;
+    const before = cards;
+    const after = moveInList(before, cardId, status, index);
+    if (after === before) return; // 同じ位置に戻しただけ。API は呼ばない
+
+    movingRef.current = true;
+    setMoving(true);
+    setMoveError(null);
+    setCards(after);
+    const target = after.find((card) => card.id === cardId);
+    try {
+      await moveCard(cardId, { status, position: target?.position ?? index });
+    } catch (error) {
+      console.error(error);
+      setCards(before); // 画面を、動かす前に戻す（DB と食い違わせない）
+      setMoveError(
+        error instanceof NotFoundError
+          ? '🥺 このカードは見つかりませんでした。ページを読み込み直してね。'
+          : '🥺 サーバーにつながらず、カードを動かせませんでした。もとの位置にもどしたよ。',
+      );
+    } finally {
+      movingRef.current = false;
+      setMoving(false);
+    }
+  }
 
   // 画面を開いたときに1回、カードを取ってくる
   useEffect(() => {
@@ -53,6 +91,15 @@ export function App() {
         </p>
       )}
 
+      {moveError && (
+        <p className="error-banner error-closable" role="alert">
+          <span>{moveError}</span>
+          <button type="button" className="error-close" aria-label="とじる" onClick={() => setMoveError(null)}>
+            ✕
+          </button>
+        </p>
+      )}
+
       {state === 'ready' && (
         <main className="board">
           {COLUMNS.map(({ status, title }) => (
@@ -60,9 +107,16 @@ export function App() {
               key={status}
               status={status}
               title={title}
-              cards={cards.filter((card) => card.status === status)}
+              cards={cards
+                .filter((card) => card.status === status)
+                .sort((a, b) => a.position - b.position || a.id - b.id)}
+              draggingId={draggingId}
+              locked={moving}
               onAdd={setAddingTo}
               onDelete={setDeletingCard}
+              onDragStart={(card) => setDraggingId(card.id)}
+              onDragEnd={() => setDraggingId(null)}
+              onMove={handleMove}
             />
           ))}
         </main>

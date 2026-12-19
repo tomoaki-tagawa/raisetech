@@ -153,7 +153,10 @@ body {
   border-radius: var(--radius-card);
   background: var(--white);
   box-shadow: var(--shadow-soft);
+  cursor: grab;
+  transition: box-shadow 0.15s;
 }
+.card:hover { box-shadow: var(--shadow-lift); }
 
 .card-top {
   display: flex;
@@ -362,4 +365,44 @@ body {
   margin: 0 0 8px;
   font-size: 13px;
   color: var(--text-sub);
+}
+
+/* ===== ドラッグ&ドロップ ===== */
+.cards.drag-over { background: rgba(255, 255, 255, 0.55); }
+.cards.drag-over .empty { display: none; }
+
+/* つかんだカード：少し傾けて持ち上げる */
+.card.dragging {
+  transform: rotate(3deg) scale(1.03);
+  box-shadow: var(--shadow-lift);
+}
+/* 元の場所に残るカード：薄くする */
+.card.drag-placeholder {
+  transform: none;
+  opacity: 0.35;
+  box-shadow: none;
+}
+
+/* 入る位置を示す線 */
+.drop-indicator {
+  flex: none;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--pink-deep);
+  box-shadow: 0 0 0 3px rgba(224, 100, 156, 0.2);
+}
+
+/* 閉じられるエラーの帯 */
+.error-closable {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.error-close {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 16px;
+  cursor: pointer;
 }

@@ -24,3 +24,6 @@ export type NewCard = {
 
 // API が 400 で返す、項目ごとのエラー
 export type FieldError = { field: string; message: string };
+
+// 移動先の指定（backend の MoveCardRequest.java と同じ項目）
+export type MoveTarget = { status: Status; position: number };
