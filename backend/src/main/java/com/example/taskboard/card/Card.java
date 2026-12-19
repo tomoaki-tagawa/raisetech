@@ -64,6 +64,12 @@ public class Card {
 		this.position = position;
 	}
 
+	// 列と位置を書き換える（移動のとき用）。保存は、Service の中で JPA が自動で行う
+	public void moveTo(String status, int position) {
+		this.status = status;
+		this.position = position;
+	}
+
 	public Long getId() {
 		return id;
 	}

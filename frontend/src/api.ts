@@ -1,4 +1,4 @@
-import type { Card, FieldError, NewCard } from './types';
+import type { Card, FieldError, MoveTarget, NewCard } from './types';
 
 // バックエンドから、全部のカードを取ってくる
 export async function fetchCards(signal: AbortSignal): Promise<Card[]> {
@@ -49,4 +49,20 @@ export async function deleteCard(id: number): Promise<void> {
   if (!response.ok) {
     throw new Error(`DELETE /api/cards/${id} が失敗しました: ${response.status}`);
   }
+}
+
+// カードを、指定した列の指定した位置へ動かす。成功したら、動かしたカードを返す
+export async function moveCard(id: number, target: MoveTarget): Promise<Card> {
+  const response = await fetch(`/api/cards/${id}/move`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(target),
+  });
+  if (response.status === 404) {
+    throw new NotFoundError(`カード ${id} は見つかりません`);
+  }
+  if (!response.ok) {
+    throw new Error(`PATCH /api/cards/${id}/move が失敗しました: ${response.status}`);
+  }
+  return response.json();
 }

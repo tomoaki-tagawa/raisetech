@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { Card, Priority } from '../types';
 
 const PRIORITY_LABEL: Record<Priority, string> = { high: '高', medium: '中', low: '低' };
@@ -10,14 +11,44 @@ function formatDate(iso: string) {
 
 type Props = {
   card: Card;
+  // このカードをいま、つかんでいるか（App が覚えている）
+  dragging: boolean;
+  // 保存中は、次のカードをつかめないようにする
+  locked: boolean;
   // 🗑 が押されたとき
   onDelete: (card: Card) => void;
+  // つかんだとき・離したとき（ドラッグをやめたときも）
+  onDragStart: (card: Card) => void;
+  onDragEnd: () => void;
 };
 
 // カード1枚。説明と期限は、値があるときだけ出す
-export function CardItem({ card, onDelete }: Props) {
+export function CardItem({ card, dragging, locked, onDelete, onDragStart, onDragEnd }: Props) {
+  // 元の場所を薄くするための目印。つかんだ「あと」に付ける
+  const [placeholder, setPlaceholder] = useState(false);
+
+  const className = ['card', dragging && 'dragging', placeholder && 'drag-placeholder']
+    .filter(Boolean)
+    .join(' ');
+
   return (
-    <article className="card">
+    <article
+      className={className}
+      draggable={!locked}
+      onDragStart={(event) => {
+        // ブラウザに「移動」のドラッグだと伝える（Firefox は setData がないと動かない）
+        event.dataTransfer.effectAllowed = 'move';
+        event.dataTransfer.setData('text/plain', String(card.id));
+        // dragging はすぐ付ける → 傾いた姿が、マウスに付いてくる写真（ゴースト）になる
+        onDragStart(card);
+        // 薄くするのは少しあと。同時だと、ゴーストまで薄くなってしまう
+        setTimeout(() => setPlaceholder(true), 0);
+      }}
+      onDragEnd={() => {
+        setPlaceholder(false);
+        onDragEnd();
+      }}
+    >
       <div className="card-top">
         <span className={`badge badge-${card.priority}`}>
           優先度 {PRIORITY_LABEL[card.priority]}
