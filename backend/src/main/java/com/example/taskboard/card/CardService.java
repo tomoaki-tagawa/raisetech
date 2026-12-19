@@ -1,8 +1,10 @@
 package com.example.taskboard.card;
 
+import java.text.Collator;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -15,6 +17,8 @@ public class CardService {
 
 	// 列の並び順：未着手 → 作業中 → 完了
 	private static final List<String> STATUS_ORDER = List.of("todo", "doing", "done");
+	// 優先度の並び順：高 → 中 → 低
+	private static final List<String> PRIORITY_ORDER = List.of("high", "medium", "low");
 
 	private final CardRepository cardRepository;
 
@@ -78,6 +82,33 @@ public class CardService {
 			renumber(fromList, fromStatus);
 		}
 		return CardResponse.from(card);
+	}
+
+	// 列のカードを、指定した基準で並べ替えて、保存する。「並べ替える → 振り直す」を1つの処理にまとめる。
+	// 同じ値のカードは、今の並びのまま（sort は安定）
+	@Transactional
+	public List<CardResponse> sort(String status, String by) {
+		if (!STATUS_ORDER.contains(status)) {
+			throw new InvalidColumnException(status);
+		}
+		List<Card> cards = new ArrayList<>(cardRepository.findByStatusOrderByPositionAscIdAsc(status));
+		cards.sort(comparatorFor(by));
+		renumber(cards, status);
+		return cards.stream().map(CardResponse::from).toList();
+	}
+
+	private Comparator<Card> comparatorFor(String by) {
+		return switch (by) {
+			// 高 → 中 → 低
+			case "priority" -> Comparator.comparingInt(card -> PRIORITY_ORDER.indexOf(card.getPriority()));
+			// 近い順。期限なし（null）は最後
+			case "dueDate" -> Comparator.comparing(Card::getDueDate, Comparator.nullsLast(Comparator.naturalOrder()));
+			// 五十音・アルファベット順（日本語の並びを知っている Collator を使う）
+			case "title" -> Comparator.comparing(Card::getTitle, Collator.getInstance(Locale.JAPANESE));
+			// 作成日時が古い順
+			case "createdAt" -> Comparator.comparing(Card::getCreatedAt);
+			default -> throw new IllegalArgumentException("知らない基準: " + by);
+		};
 	}
 
 	private void renumber(List<Card> cards, String status) {

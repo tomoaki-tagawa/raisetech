@@ -27,3 +27,6 @@ export type FieldError = { field: string; message: string };
 
 // 移動先の指定（backend の MoveCardRequest.java と同じ項目）
 export type MoveTarget = { status: Status; position: number };
+
+// 並び替えの基準（backend の SortCardsRequest.java と同じ値）
+export type SortKey = 'priority' | 'dueDate' | 'title' | 'createdAt';

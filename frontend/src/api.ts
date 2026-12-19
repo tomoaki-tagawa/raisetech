@@ -1,4 +1,4 @@
-import type { Card, FieldError, MoveTarget, NewCard } from './types';
+import type { Card, FieldError, MoveTarget, NewCard, SortKey, Status } from './types';
 
 // バックエンドから、全部のカードを取ってくる
 export async function fetchCards(signal: AbortSignal): Promise<Card[]> {
@@ -65,4 +65,18 @@ export async function moveCard(id: number, target: MoveTarget): Promise<Card> {
     throw new Error(`PATCH /api/cards/${id}/move が失敗しました: ${response.status}`);
   }
   return response.json();
+}
+
+// 列のカードを、指定した基準で並べ替えて保存する。成功したら、その列のカード（新しい position 入り）を返す
+export async function sortColumn(status: Status, by: SortKey): Promise<Card[]> {
+  const response = await fetch(`/api/columns/${status}/sort`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ by }),
+  });
+  if (!response.ok) {
+    throw new Error(`POST /api/columns/${status}/sort が失敗しました: ${response.status}`);
+  }
+  const body: { cards: Card[] } = await response.json();
+  return body.cards;
 }

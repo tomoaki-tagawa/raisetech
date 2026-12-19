@@ -1,7 +1,8 @@
 import { Fragment, useEffect, useState } from 'react';
 import type { DragEvent } from 'react';
-import type { Card, Status } from '../types';
+import type { Card, SortKey, Status } from '../types';
 import { CardItem } from './CardItem';
+import { SortMenu } from './SortMenu';
 
 type Props = {
   status: Status;
@@ -15,6 +16,8 @@ type Props = {
   onAdd: (status: Status) => void;
   // カードの 🗑 が押されたとき
   onDelete: (card: Card) => void;
+  // 並び替えの基準が選ばれたとき
+  onSort: (status: Status, by: SortKey) => void;
   onDragStart: (card: Card) => void;
   onDragEnd: () => void;
   // カードをこの列に離したとき。index は、つかんだカードを除いた列での位置
@@ -30,6 +33,7 @@ export function Column({
   locked,
   onAdd,
   onDelete,
+  onSort,
   onDragStart,
   onDragEnd,
   onMove,
@@ -66,6 +70,7 @@ export function Column({
           <button type="button" className="btn btn-add" onClick={() => onAdd(status)}>
             ＋ カード追加
           </button>
+          <SortMenu locked={locked} onSort={(by) => onSort(status, by)} />
         </div>
       </header>
       <div

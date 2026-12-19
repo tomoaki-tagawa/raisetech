@@ -41,6 +41,13 @@ public class ApiExceptionHandler {
 		return new ErrorResponse("カードが見つかりません", List.of());
 	}
 
+	// URL の列の指定が todo / doing / done 以外（例：/api/columns/xxx/sort）
+	@ExceptionHandler(InvalidColumnException.class)
+	@ResponseStatus(HttpStatus.BAD_REQUEST)
+	public ErrorResponse handleInvalidColumn(InvalidColumnException e) {
+		return new ErrorResponse("列は todo / doing / done のどれかにしてください", List.of());
+	}
+
 	// URL の id が数字でない（例：/api/cards/abc）
 	@ExceptionHandler(MethodArgumentTypeMismatchException.class)
 	@ResponseStatus(HttpStatus.BAD_REQUEST)
