@@ -7,10 +7,12 @@ type Props = {
   cards: Card[];
   // 「＋ カード追加」が押されたとき
   onAdd: (status: Status) => void;
+  // カードの 🗑 が押されたとき
+  onDelete: (card: Card) => void;
 };
 
 // 列1つ。渡されたカードを、上から順に並べる
-export function Column({ status, title, cards, onAdd }: Props) {
+export function Column({ status, title, cards, onAdd, onDelete }: Props) {
   return (
     <section className={`column column-${status}`}>
       <header className="column-header">
@@ -30,7 +32,7 @@ export function Column({ status, title, cards, onAdd }: Props) {
             カードはまだありません
           </div>
         ) : (
-          cards.map((card) => <CardItem key={card.id} card={card} />)
+          cards.map((card) => <CardItem key={card.id} card={card} onDelete={onDelete} />)
         )}
       </div>
     </section>

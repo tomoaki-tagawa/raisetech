@@ -3,7 +3,9 @@ package com.example.taskboard.card;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -36,6 +38,13 @@ public class CardController {
 	@ResponseStatus(HttpStatus.CREATED)
 	public CardResponse createCard(@Valid @RequestBody CreateCardRequest request) {
 		return cardService.create(request);
+	}
+
+	// DELETE /api/cards/3 が来たら、このメソッドが動く。成功したら 204（返す中身なし）
+	@DeleteMapping("/{id}")
+	@ResponseStatus(HttpStatus.NO_CONTENT)
+	public void deleteCard(@PathVariable Long id) {
+		cardService.delete(id);
 	}
 
 	// 返す JSON のいちばん外側： { "cards": [ ... ] }

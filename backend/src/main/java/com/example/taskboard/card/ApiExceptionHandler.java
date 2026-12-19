@@ -8,6 +8,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 /**
  * エラーを、画面が読める JSON（400）にそろえる係。
@@ -31,6 +32,20 @@ public class ApiExceptionHandler {
 	@ResponseStatus(HttpStatus.BAD_REQUEST)
 	public ErrorResponse handleNotReadable(HttpMessageNotReadableException e) {
 		return new ErrorResponse("送られた内容を読み取れませんでした。形式（日付は YYYY-MM-DD など）を確認してください", List.of());
+	}
+
+	// そのカードがない（削除など）
+	@ExceptionHandler(CardNotFoundException.class)
+	@ResponseStatus(HttpStatus.NOT_FOUND)
+	public ErrorResponse handleNotFound(CardNotFoundException e) {
+		return new ErrorResponse("カードが見つかりません", List.of());
+	}
+
+	// URL の id が数字でない（例：/api/cards/abc）
+	@ExceptionHandler(MethodArgumentTypeMismatchException.class)
+	@ResponseStatus(HttpStatus.BAD_REQUEST)
+	public ErrorResponse handleTypeMismatch(MethodArgumentTypeMismatchException e) {
+		return new ErrorResponse("id は数字で指定してください", List.of());
 	}
 
 	// 返す JSON： { "message": "...", "errors": [ { "field": "...", "message": "..." } ] }
