@@ -33,6 +33,14 @@ public class CardService {
 				.toList();
 	}
 
+	// カードを1枚削除し、同じ列の残りの順番を詰める。2つを1つの処理にまとめる
+	@Transactional
+	public void delete(Long id) {
+		Card card = cardRepository.findById(id).orElseThrow(() -> new CardNotFoundException(id));
+		cardRepository.delete(card);
+		cardRepository.closeGap(card.getStatus(), card.getPosition());
+	}
+
 	// 指定した列の末尾にカードを1枚追加する。「末尾を調べる → 保存」を1つの処理にまとめる
 	@Transactional
 	public CardResponse create(CreateCardRequest request) {

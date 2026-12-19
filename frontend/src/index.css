@@ -155,9 +155,15 @@ body {
   box-shadow: var(--shadow-soft);
 }
 
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
 .badge {
   display: inline-block;
-  margin-bottom: 6px;
   padding: 2px 12px;
   border-radius: 999px;
   font-size: 12px;
@@ -166,6 +172,15 @@ body {
 .badge-high   { background: var(--badge-high-bg);   color: var(--badge-high-text); }
 .badge-medium { background: var(--badge-medium-bg); color: var(--badge-medium-text); }
 .badge-low    { background: var(--badge-low-bg);    color: var(--badge-low-text); }
+
+.delete-btn {
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  cursor: pointer;
+  opacity: 0.6;
+}
+.delete-btn:hover { opacity: 1; }
 
 .card-title {
   margin: 0;
@@ -333,4 +348,18 @@ body {
   background: #fff0f5;
   color: #7a1f4b;
   font-size: 13px;
+}
+
+.delete-target {
+  margin: 0 0 6px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #fff0f5;
+  font-weight: bold;
+  word-break: break-word;
+}
+.delete-note {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--text-sub);
 }

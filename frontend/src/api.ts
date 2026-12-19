@@ -36,3 +36,17 @@ export async function createCard(newCard: NewCard): Promise<Card> {
   }
   return response.json();
 }
+
+// 「そのカードはもうない」（404）。削除では、目的の「消えている状態」なので、成功と同じに扱う
+export class NotFoundError extends Error {}
+
+// カードを1枚削除する。成功（204）なら、何も返さない
+export async function deleteCard(id: number): Promise<void> {
+  const response = await fetch(`/api/cards/${id}`, { method: 'DELETE' });
+  if (response.status === 404) {
+    throw new NotFoundError(`カード ${id} は見つかりません`);
+  }
+  if (!response.ok) {
+    throw new Error(`DELETE /api/cards/${id} が失敗しました: ${response.status}`);
+  }
+}

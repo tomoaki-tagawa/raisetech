@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { fetchCards } from './api';
 import { AddCardDialog } from './components/AddCardDialog';
 import { Column } from './components/Column';
+import { DeleteCardDialog } from './components/DeleteCardDialog';
 import type { Card, Status } from './types';
 
 const COLUMNS: { status: Status; title: string }[] = [
@@ -16,6 +17,8 @@ export function App() {
   const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading');
   // 追加フォームを開いている列（null なら閉じている）
   const [addingTo, setAddingTo] = useState<Status | null>(null);
+  // 削除を確認中のカード（null なら閉じている）
+  const [deletingCard, setDeletingCard] = useState<Card | null>(null);
 
   // 画面を開いたときに1回、カードを取ってくる
   useEffect(() => {
@@ -59,6 +62,7 @@ export function App() {
               title={title}
               cards={cards.filter((card) => card.status === status)}
               onAdd={setAddingTo}
+              onDelete={setDeletingCard}
             />
           ))}
         </main>
@@ -72,6 +76,24 @@ export function App() {
           // API が返したカードを、末尾に足す（画面全体は読み直さない）
           setCards((current) => [...current, card]);
           setAddingTo(null);
+        }}
+      />
+
+      <DeleteCardDialog
+        card={deletingCard}
+        onClose={() => setDeletingCard(null)}
+        onDeleted={(deleted) => {
+          // 消したカードを外し、同じ列で後ろにあったカードの position を1つ前へ（DB と同じにそろえる）
+          setCards((current) =>
+            current
+              .filter((card) => card.id !== deleted.id)
+              .map((card) =>
+                card.status === deleted.status && card.position > deleted.position
+                  ? { ...card, position: card.position - 1 }
+                  : card,
+              ),
+          );
+          setDeletingCard(null);
         }}
       />
     </>
