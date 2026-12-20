@@ -14,6 +14,8 @@ type Props = {
   locked: boolean;
   // 「＋ カード追加」が押されたとき
   onAdd: (status: Status) => void;
+  // カードの ✏ が押されたとき
+  onEdit: (card: Card) => void;
   // カードの 🗑 が押されたとき
   onDelete: (card: Card) => void;
   // 並び替えの基準が選ばれたとき
@@ -32,6 +34,7 @@ export function Column({
   draggingId,
   locked,
   onAdd,
+  onEdit,
   onDelete,
   onSort,
   onDragStart,
@@ -113,6 +116,7 @@ export function Column({
                     card={card}
                     dragging={isDragging}
                     locked={locked}
+                    onEdit={onEdit}
                     onDelete={onDelete}
                     onDragStart={onDragStart}
                     onDragEnd={onDragEnd}

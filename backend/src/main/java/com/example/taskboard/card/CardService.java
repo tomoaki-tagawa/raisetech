@@ -58,6 +58,14 @@ public class CardService {
 		return CardResponse.from(cardRepository.saveAndFlush(card));
 	}
 
+	// カードの4項目（タイトル・説明・優先度・期限）を書き換える。保存は、変わった値を JPA が自動で行う
+	@Transactional
+	public CardResponse update(Long id, UpdateCardRequest request) {
+		Card card = cardRepository.findById(id).orElseThrow(() -> new CardNotFoundException(id));
+		card.edit(request.title(), request.description(), request.priority(), request.dueDate());
+		return CardResponse.from(card);
+	}
+
 	// カードを、指定した列の指定した位置へ動かす。
 	// 「取り除く → 差し込む → 振り直す」を1つの処理にまとめる（途中で失敗したら全部なかったことになる）
 	@Transactional

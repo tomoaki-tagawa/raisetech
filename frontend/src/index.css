@@ -184,6 +184,18 @@ body {
   cursor: pointer;
   opacity: 0.6;
 }
+/* ✏ と 🗑 を右上に並べる */
+.card-actions { display: flex; gap: 2px; }
+
+.edit-btn {
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  cursor: pointer;
+  opacity: 0.6;
+}
+.edit-btn:hover { opacity: 1; }
+.edit-btn:disabled { cursor: default; opacity: 0.3; }
 .delete-btn:hover { opacity: 1; }
 
 .card-title {

@@ -15,6 +15,8 @@ type Props = {
   dragging: boolean;
   // 保存中は、次のカードをつかめないようにする
   locked: boolean;
+  // ✏ が押されたとき
+  onEdit: (card: Card) => void;
   // 🗑 が押されたとき
   onDelete: (card: Card) => void;
   // つかんだとき・離したとき（ドラッグをやめたときも）
@@ -23,7 +25,7 @@ type Props = {
 };
 
 // カード1枚。説明と期限は、値があるときだけ出す
-export function CardItem({ card, dragging, locked, onDelete, onDragStart, onDragEnd }: Props) {
+export function CardItem({ card, dragging, locked, onEdit, onDelete, onDragStart, onDragEnd }: Props) {
   // 元の場所を薄くするための目印。つかんだ「あと」に付ける
   const [placeholder, setPlaceholder] = useState(false);
 
@@ -53,14 +55,25 @@ export function CardItem({ card, dragging, locked, onDelete, onDragStart, onDrag
         <span className={`badge badge-${card.priority}`}>
           優先度 {PRIORITY_LABEL[card.priority]}
         </span>
-        <button
-          type="button"
-          className="delete-btn"
-          aria-label={`「${card.title}」を削除`}
-          onClick={() => onDelete(card)}
-        >
-          🗑
-        </button>
+        <div className="card-actions">
+          <button
+            type="button"
+            className="edit-btn"
+            aria-label={`「${card.title}」を編集`}
+            disabled={locked}
+            onClick={() => onEdit(card)}
+          >
+            ✏
+          </button>
+          <button
+            type="button"
+            className="delete-btn"
+            aria-label={`「${card.title}」を削除`}
+            onClick={() => onDelete(card)}
+          >
+            🗑
+          </button>
+        </div>
       </div>
       <h3 className="card-title">{card.title}</h3>
       {card.description && <p className="card-desc">{card.description}</p>}

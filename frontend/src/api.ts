@@ -1,4 +1,4 @@
-import type { Card, FieldError, MoveTarget, NewCard, SortKey, Status } from './types';
+import type { Card, CardEdit, FieldError, MoveTarget, NewCard, SortKey, Status } from './types';
 
 // バックエンドから、全部のカードを取ってくる
 export async function fetchCards(signal: AbortSignal): Promise<Card[]> {
@@ -79,4 +79,24 @@ export async function sortColumn(status: Status, by: SortKey): Promise<Card[]> {
   }
   const body: { cards: Card[] } = await response.json();
   return body.cards;
+}
+
+// カードの4項目（タイトル・説明・優先度・期限）を直す。成功したら、更新後のカードを返す
+export async function updateCard(id: number, edit: CardEdit): Promise<Card> {
+  const response = await fetch(`/api/cards/${id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(edit),
+  });
+  if (response.status === 400) {
+    const body: { message: string; errors: FieldError[] } = await response.json();
+    throw new ValidationError(body.message, body.errors);
+  }
+  if (response.status === 404) {
+    throw new NotFoundError(`カード ${id} は見つかりません`);
+  }
+  if (!response.ok) {
+    throw new Error(`PUT /api/cards/${id} が失敗しました: ${response.status}`);
+  }
+  return response.json();
 }
