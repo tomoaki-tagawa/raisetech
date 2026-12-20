@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { createCard, ValidationError } from '../api';
-import type { Card, Priority, Status } from '../types';
+import type { Card, Status } from '../types';
+import { CardFields, toPayload } from './CardFields';
+import type { Errors, FormValues } from './CardFields';
 
 type Props = {
   // 追加先の列。null のときは閉じている
@@ -10,16 +12,13 @@ type Props = {
   onCreated: (card: Card) => void;
 };
 
-// 項目名ごとのエラー文（API の errors を、項目の下に出すために使う）
-type Errors = Partial<Record<string, string>>;
+// 開いたときの入力（空のフォーム）
+const EMPTY: FormValues = { title: '', description: '', priority: 'medium', dueDate: '' };
 
 // カード追加フォーム（ポップアップ）
 export function AddCardDialog({ status, columnTitle, onClose, onCreated }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const [title, setTitle] = useState('');
-  const [description, setDescription] = useState('');
-  const [priority, setPriority] = useState<Priority>('medium');
-  const [dueDate, setDueDate] = useState('');
+  const [values, setValues] = useState<FormValues>(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
   const [formError, setFormError] = useState('');
   const [sending, setSending] = useState(false);
@@ -31,10 +30,7 @@ export function AddCardDialog({ status, columnTitle, onClose, onCreated }: Props
     const dialog = dialogRef.current;
     if (!dialog) return;
     if (status) {
-      setTitle('');
-      setDescription('');
-      setPriority('medium');
-      setDueDate('');
+      setValues(EMPTY);
       setErrors({});
       setFormError('');
       setSending(false);
@@ -50,8 +46,8 @@ export function AddCardDialog({ status, columnTitle, onClose, onCreated }: Props
     if (!status || sendingRef.current) return;
 
     // 前後の空白を削る。空白だけなら、API を呼ばずに止める
-    const trimmed = title.trim();
-    if (trimmed === '') {
+    const payload = toPayload(values);
+    if (payload.title === '') {
       setErrors({ title: 'タイトルを入力してください' });
       return;
     }
@@ -61,13 +57,7 @@ export function AddCardDialog({ status, columnTitle, onClose, onCreated }: Props
     setErrors({});
     setFormError('');
     try {
-      const card = await createCard({
-        title: trimmed,
-        description: description === '' ? null : description,
-        priority,
-        dueDate: dueDate === '' ? null : dueDate,
-        status,
-      });
+      const card = await createCard({ ...payload, status });
       onCreated(card);
     } catch (error: unknown) {
       if (error instanceof ValidationError) {
@@ -93,49 +83,11 @@ export function AddCardDialog({ status, columnTitle, onClose, onCreated }: Props
           🎀 カードを追加 <span className="dialog-column">{columnTitle}</span>
         </h2>
 
-        <label className="field">
-          <span className="field-label">
-            タイトル <em className="required">必須</em>
-          </span>
-          <input
-            type="text"
-            maxLength={50}
-            placeholder="例：英単語を覚える"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-          />
-          {errors.title && <span className="field-error" role="alert">{errors.title}</span>}
-        </label>
-
-        <label className="field">
-          <span className="field-label">説明</span>
-          <textarea
-            maxLength={500}
-            rows={3}
-            placeholder="くわしいことをメモ（任意）"
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-          />
-          {errors.description && <span className="field-error" role="alert">{errors.description}</span>}
-        </label>
-
-        <div className="field-row">
-          <label className="field">
-            <span className="field-label">優先度</span>
-            <select value={priority} onChange={(e) => setPriority(e.target.value as Priority)}>
-              <option value="high">高</option>
-              <option value="medium">中</option>
-              <option value="low">低</option>
-            </select>
-            {errors.priority && <span className="field-error" role="alert">{errors.priority}</span>}
-          </label>
-
-          <label className="field">
-            <span className="field-label">期限</span>
-            <input type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
-            {errors.dueDate && <span className="field-error" role="alert">{errors.dueDate}</span>}
-          </label>
-        </div>
+        <CardFields
+          values={values}
+          errors={errors}
+          onChange={(change) => setValues((current) => ({ ...current, ...change }))}
+        />
 
         {errors.status && <p className="field-error" role="alert">{errors.status}</p>}
         {formError && <p className="form-error" role="alert">{formError}</p>}

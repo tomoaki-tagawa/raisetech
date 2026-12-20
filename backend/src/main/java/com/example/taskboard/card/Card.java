@@ -70,6 +70,14 @@ public class Card {
 		this.position = position;
 	}
 
+	// タイトル・説明・優先度・期限を書き換える（編集のとき用）。列と位置は変えない
+	public void edit(String title, String description, String priority, LocalDate dueDate) {
+		this.title = title;
+		this.description = description;
+		this.priority = priority;
+		this.dueDate = dueDate;
+	}
+
 	public Long getId() {
 		return id;
 	}

@@ -30,3 +30,11 @@ export type MoveTarget = { status: Status; position: number };
 
 // 並び替えの基準（backend の SortCardsRequest.java と同じ値）
 export type SortKey = 'priority' | 'dueDate' | 'title' | 'createdAt';
+
+// 編集で API に送る内容（backend の UpdateCardRequest.java と同じ項目。列と位置は含まない）
+export type CardEdit = {
+  title: string;
+  description: string | null;
+  priority: Priority;
+  dueDate: string | null;
+};

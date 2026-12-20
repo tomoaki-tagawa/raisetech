@@ -3,6 +3,7 @@ import { fetchCards, moveCard, NotFoundError, sortColumn } from './api';
 import { AddCardDialog } from './components/AddCardDialog';
 import { Column } from './components/Column';
 import { DeleteCardDialog } from './components/DeleteCardDialog';
+import { EditCardDialog } from './components/EditCardDialog';
 import { moveInList } from './moveCard';
 import type { Card, SortKey, Status } from './types';
 
@@ -18,6 +19,8 @@ export function App() {
   const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading');
   // 追加フォームを開いている列（null なら閉じている）
   const [addingTo, setAddingTo] = useState<Status | null>(null);
+  // 編集中のカード（null なら閉じている）
+  const [editingCard, setEditingCard] = useState<Card | null>(null);
   // 削除を確認中のカード（null なら閉じている）
   const [deletingCard, setDeletingCard] = useState<Card | null>(null);
 
@@ -133,6 +136,7 @@ export function App() {
               draggingId={draggingId}
               locked={moving}
               onAdd={setAddingTo}
+              onEdit={setEditingCard}
               onDelete={setDeletingCard}
               onSort={handleSort}
               onDragStart={(card) => setDraggingId(card.id)}
@@ -151,6 +155,16 @@ export function App() {
           // API が返したカードを、末尾に足す（画面全体は読み直さない）
           setCards((current) => [...current, card]);
           setAddingTo(null);
+        }}
+      />
+
+      <EditCardDialog
+        card={editingCard}
+        onClose={() => setEditingCard(null)}
+        onUpdated={(updated) => {
+          // 直したカードだけを差し替える（列・順番は変わらない）
+          setCards((current) => current.map((card) => (card.id === updated.id ? updated : card)));
+          setEditingCard(null);
         }}
       />
 
