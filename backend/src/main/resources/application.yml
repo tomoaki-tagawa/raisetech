@@ -24,6 +24,11 @@ server:
   address: 127.0.0.1
   port: 8080
 
+# このアプリ独自の設定
+app:
+  # 受け付ける Host（ポートは問わない）。これ以外の Host は 403 にする（DNS リバインディング対策）
+  allowed-hosts: localhost,127.0.0.1,[::1]
+
 management:
   endpoints:
     web:
