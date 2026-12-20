@@ -18,7 +18,8 @@
 - A4 は、移動元と移動先の列の `position` をまとめて書き換える。途中で失敗したときに中途半端にならないよう、サーバーの処理（Service）に `@Transactional` を付けて、1つのトランザクションで行う。A5 も同じ。
 - A5 の基準は `priority`（優先度順）/ `dueDate`（期限順）/ `title`（タイトル順）/ `createdAt`（追加順）。
 - 失敗したときは、エラーの内容を JSON で返す（Spring Boot の例外ハンドラーでまとめる）。画面はそれを見て、分かりやすいメッセージを出す。
-- 受け取る値の必須・文字数のチェックは、Bean Validation で行う。
+- 受け取る値の必須・文字数・範囲のチェックは、Bean Validation で行う。NUL 文字（PostgreSQL が保存できない）や、極端な日付（DB が受け付けない）は、入口で 400 にする。
+- リクエストの本文は **16 KB まで**。これより大きいと、本文を読まずに **413 Payload Too Large**（`{ "message": "送られた内容が大きすぎます", "errors": [] }`）を返す。Content-Length のない分割送信は、16 KB を超えた時点で読み込みを打ち切り、400 になる。
 
 画面とやり取りするカードの JSON の例（A1 の結果の一部）:
 
@@ -51,10 +52,10 @@
 
 | 項目 | 必須 | ルール | 省略したとき |
 |---|---|---|---|
-| title | ○ | 空・空白だけは不可、最大50文字 | エラー |
-| description | | 最大500文字 | なし（null） |
+| title | ○ | 空・空白だけは不可、最大50文字、NUL 文字（U+0000）は不可 | エラー |
+| description | | 最大500文字、NUL 文字（U+0000）は不可 | なし（null） |
 | priority | | `high` / `medium` / `low` | `medium` |
-| dueDate | | `YYYY-MM-DD` | なし（null） |
+| dueDate | | `YYYY-MM-DD`（2000-01-01 〜 2100-12-31 の範囲） | なし（null） |
 | status | | `todo` / `doing` / `done`（追加先の列） | `todo` |
 
 - 成功したら **201 Created**。作ったカード1枚を、A1 と同じ形で返す。`id`、`position`、`createdAt` はサーバーが決める（送られても無視する）。
@@ -132,6 +133,7 @@
 ```
 
 - 直せる4項目を**まとめて送り、まるごと置き換える**（`PUT`）。説明や期限を空にするときは、`null` を送る。
+- `title` と `description` は、NUL 文字（U+0000）を含められない。`dueDate` は 2000-01-01 〜 2100-12-31 の範囲（A2 と同じ）。
 - `title`：必須（空白だけは不可）、50文字以内。`description`：500文字以内（`null` 可）。`priority`：必須で `high` / `medium` / `low`（登録と違って、省略時の初期値はない）。`dueDate`：`YYYY-MM-DD`（`null` 可）。
 - **列（`status`）と位置（`position`）は受け取らない。** 変えるのは、移動（A4）の仕事。編集しても、並びは変わらない。
 

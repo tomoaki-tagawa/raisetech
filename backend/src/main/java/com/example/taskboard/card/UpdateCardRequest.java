@@ -15,14 +15,17 @@ import jakarta.validation.constraints.Size;
 public record UpdateCardRequest(
 		@NotBlank(message = "タイトルは必須です")
 		@Size(max = 50, message = "タイトルは50文字以内にしてください")
+		@NoNulChar
 		String title,
 
 		@Size(max = 500, message = "説明は500文字以内にしてください")
+		@NoNulChar
 		String description,
 
 		@NotNull(message = "優先度は必須です")
 		@Pattern(regexp = "high|medium|low", message = "優先度は high / medium / low のどれかにしてください")
 		String priority,
 
+		@DueDateRange
 		LocalDate dueDate) {
 }
