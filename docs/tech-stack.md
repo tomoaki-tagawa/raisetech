@@ -36,7 +36,7 @@
 | DB アクセス | Spring Data JPA（Hibernate）+ PostgreSQL JDBC ドライバ | Spring Boot の定番。Java の項目名（`dueDate`）と DB の項目名（`due_date`）を自動で対応づけてくれる |
 | DB 構造の管理 | Flyway（SQL ファイルでテーブルを作る） | テーブル作成を SQL で書くので SQL の学習になり、変更の履歴も残る |
 | 入力チェック | Bean Validation（Spring Boot 標準） | 受け取る値の必須・文字数を、宣言で書ける |
-| テスト | JUnit 5 + Spring Boot Test + Testcontainers（予定。まだ導入していない） | 本物の PostgreSQL（Docker）を使って、API と DB の動きをテストできる |
+| テスト（バックエンド） | JUnit 5 + Mockito + Spring Boot Test（`@WebMvcTest`、`@DataJpaTest`）+ Testcontainers | 計算・API の入口は速いテスト（`*Test`、Docker 不要）、DB を使うものは本物の PostgreSQL（Docker）を自動起動して確かめる（`*IT`）。画面のテスト（Vitest）は予定 |
 
 ### 1.2 画面（フロントエンド）
 
