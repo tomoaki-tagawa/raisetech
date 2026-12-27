@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webアプリケーション開発 ITリテラシー理解度チェック　回答</title>
+<style>
+  :root { --pink:#ff8fb1; --pink-bg:#fff0f5; --blue:#6ea8fe; --blue-bg:#eef5ff; --ink:#3b3446; --mute:#7a7088; --line:#eadfef; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; font-family:"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif; color:var(--ink); background:#fffafd; line-height:1.85; }
+  header { background:linear-gradient(135deg,#ffd6e5,#d9e8ff); padding:34px 20px; text-align:center; }
+  header h1 { margin:0 0 6px; font-size:1.6rem; }
+  header p { margin:0; color:var(--mute); }
+  main { max-width:900px; margin:0 auto; padding:24px 18px 80px; }
+  nav { background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px 22px; margin-bottom:24px; }
+  nav ul { margin:4px 0 0; padding-left:1.2em; }
+  nav a { color:var(--blue); text-decoration:none; }
+  .chapter { margin:50px 0 8px; padding:10px 18px; background:linear-gradient(90deg,#ffd6e5,#d9e8ff); border-radius:12px; font-size:1.2rem; font-weight:bold; }
+  .q { margin:30px 0; }
+  .qhead { display:flex; align-items:baseline; gap:10px; margin-bottom:4px; }
+  .qno { background:var(--pink); color:#fff; font-weight:bold; padding:1px 12px; border-radius:999px; font-size:.95rem; }
+  .qtitle { font-size:1.1rem; font-weight:bold; }
+  .qtext { margin:4px 0 12px; padding:0 4px; }
+  .qtext ul { margin:4px 0; }
+  .msg { display:flex; gap:12px; align-items:flex-start; }
+  .avatar { flex:0 0 40px; width:40px; height:40px; border-radius:50%; background:var(--blue); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:bold; margin-top:4px; }
+  .bubble { position:relative; flex:1; background:#fff; border:1px solid var(--line); border-radius:6px 18px 18px 18px; padding:12px 20px; box-shadow:0 2px 6px rgba(150,120,170,.10); }
+  .bubble::before { content:""; position:absolute; left:-9px; top:14px; border:8px solid transparent; border-right-color:var(--line); border-left:0; }
+  .bubble::after { content:""; position:absolute; left:-7px; top:15px; border:7px solid transparent; border-right-color:#fff; border-left:0; }
+  .bubble p { margin:6px 0; }
+  .bubble ul, .bubble ol { margin:6px 0; padding-left:1.4em; }
+  .bubble table { border-collapse:collapse; width:100%; margin:8px 0; font-size:.92rem; }
+  .bubble th, .bubble td { border:1px solid var(--line); padding:5px 10px; text-align:left; vertical-align:top; }
+  .bubble th { background:var(--blue-bg); }
+  .bubble code { background:#f3ecf8; padding:1px 6px; border-radius:6px; font-size:.9em; }
+  .bubble .eg { background:#fff8e1; border-radius:10px; padding:6px 14px; margin:8px 0; }
+  .bubble .app { background:#eefaf3; border-left:5px solid #4cc38a; border-radius:8px; padding:6px 14px; margin:8px 0; }
+  footer { text-align:center; color:var(--mute); padding:20px; font-size:.85rem; }
+  @media print { nav { display:none; } body { background:#fff; } .q { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>🌐 Webアプリケーション開発 ITリテラシー理解度チェック</h1>
+  <p>回答（全 32 問）　対象アプリ：taskboard（かわいいタスクボード）</p>
+</header>
+<main>
+
+<nav>
+  <b>もくじ</b>
+  <ul>
+    <li><a href="#c1">第1章 インターネットとネットワークの仕組み（Q1〜Q12）</a></li>
+    <li><a href="#c2">第2章 Webアプリケーションの構造（Q13〜Q20）</a></li>
+    <li><a href="#c3">第3章 データベースの基礎（Q21〜Q28）</a></li>
+    <li><a href="#c4">第4章 開発プロセスとチーム開発（Q29〜Q32）</a></li>
+  </ul>
+</nav>
+
+<!-- ============================ 第1章 ============================ -->
+<div class="chapter" id="c1">第1章　インターネットとネットワークの仕組み（12問）</div>
+
+<section class="q" id="q1">
+  <div class="qhead"><span class="qno">Q1</span><span class="qtitle">インターネットとは</span></div>
+  <p class="qtext">「インターネット」と「Webブラウザで見るホームページ」は同じものですか？違うとすれば、どう違いますか？</p>
+  <div class="msg"><div class="avatar">答</div><div class="bubble">
+    <p><b>同じではありません。</b></p>
+    <ul>
+      <li><b>インターネット</b>：世界中のコンピューターやネットワークを、相互につなぐ巨大な<b>通信網</b>（土台）。</li>
+      <li><b>Web（ホームページ）</b>：そのインターネットの上で動く<b>サービスの 1 つ</b>。HTTP という約束事で、ブラウザがページやデータを取得する仕組み。</li>
+    </ul>
+    <div class="eg"><b>たとえ</b>：インターネットは「全国の道路網」、Web は「その道路を走るバスの路線の 1 つ」です。道路網の上には、メール（宅配便）、オンラインゲーム、ファイル転送など、ほかのサービスも走っています。</div>
+    <div class="app"><b>このアプリでは</b>：ブラウザ ⇔ バックエンドの通信（HTTP）は Web です。バックエンド ⇔ データベースの通信（PostgreSQL 専用の約束事）は、同じネットワークの技術を使っていますが、Web ではありません。</div>
+  </div></div>
+</section>
+
+<section class="q" id="q2">
+  <div class="qhead"><span class="qno">Q2</span><span class="qtitle">IPアドレスとポート番号</span></div>
+  <p class="qtext">このプロジェクトではフロントエンドを <code>localhost:5173</code>、バックエンドを <code>localhost:8080</code> で起動しています。</p>
+  <ul class="qtext"><li><code>localhost</code> とは何を指しますか？</li><li><code>:5173</code> や <code>:8080</code> のようなポート番号はなぜ必要ですか？</li></ul>
+  <div class="msg"><div class="avatar">答</div><div class="bubble">
+    <p><b>localhost</b>：「<b>自分自身のコンピューター</b>」を指す特別な名前です。IP アドレスでは <code>127.0.0.1</code>（IPv6 では <code>::1</code>）で、通信が外のネットワークに出ず、自分の中だけで完結します（ループバック）。このアプリは、自分の PC の中だけで動かし、他の人の PC からはつながらない設定にしています。</p>
+    <p><b>ポート番号</b>：1 台のコンピューターの中で、<b>どのプログラムと話したいか</b>を区別する番号です。</p>
+    <div class="eg"><b>たとえ</b>：IP アドレスは「ビルの住所」、ポート番号は「そのビルの部屋番号（窓口番号）」です。住所だけでは、どの部屋の人に用事があるのか分かりません。</div>
+    <table>
+      <tr><th>ポート</th><th>動いているもの</th></tr>
+      <tr><td>5173</td><td>画面の開発サーバー（Vite）</td></tr>
+      <tr><td>8080</td><td>バックエンド（Spring Boot）</td></tr>
+      <tr><td>5432</td><td>データベース（PostgreSQL）</td></tr>
+    </table>
+    <p>同じ PC の中で 3 つのプログラムが同時に動けるのは、ポート番号で振り分けているからです。同じ番号は、同時に 1 つのプログラムしか使えません。</p>
+  </div></div>
+</section>
+
+<section class="q" id="q3">
+  <div class="qhead"><span class="qno">Q3</span><span class="qtitle">DNS</span></div>
+  <p class="qtext">ブラウザのアドレスバーに <code>https://www.example.com</code> と入力してからページが表示されるまでに、DNSはどのような役割を果たしますか？</p>
+  <div class="msg"><div class="avatar">答</div><div class="bubble">
+    <p>DNS は、<b>ドメイン名（www.example.com）を、IP アドレス（例：93.184.216.34）に変換する仕組み</b>です。コンピューターは、IP アドレスでしか相手を見つけられないからです。</p>
+    <div class="eg"><b>たとえ</b>：スマホの<b>連絡先（電話帳）</b>です。「田中さん」という名前から、電話番号を引いてくれます。名前を入力するだけで、番号を覚えなくて済みます。</div>
+    <p><b>流れ</b></p>
+    <ol>
+      <li>ブラウザが、まず自分のキャッシュ（記憶）を探す。</li>
+      <li>なければ、DNS サーバーに「www.example.com の IP アドレスは？」と問い合わせる。</li>
+      <li>DNS サーバーが、階層をたどって答え（IP アドレス）を見つけて返す。</li>
+      <li>ブラウザが、その IP アドレスに接続して、HTTPS でページを要求する。</li>
+    </ol>
+    <p>DNS がなければ、利用者は IP アドレスの数字を直接覚えなければなりません。</p>
+    <div class="app"><b>関連</b>：このアプリの Host ヘッダーの検査は、DNS を悪用する攻撃（DNS リバインディング。悪意あるサイトが自分のドメインの向き先を <code>127.0.0.1</code> に変えて、自分の PC の中のアプリを操作する）を防ぐためのものです。</div>
+  </div></div>
+</section>
+
+<section class="q" id="q4">
+  <div class="qhead"><span class="qno">Q4</span><span class="qtitle">HTTPとは</span></div>
+  <p class="qtext">HTTPとは何の略で、どのような役割を持つものですか？「プロトコル」という言葉の意味も含めて説明してください。</p>
+  <div class="msg"><div class="avatar">答</div><div class="bubble">
+    <p><b>HTTP ＝ HyperText Transfer Protocol</b>（ハイパーテキスト転送プロトコル）。Web で、ブラウザ（クライアント）とサーバーが、データをやり取りするための<b>約束事</b>です。</p>
+    <p><b>プロトコル</b>とは、通信するときの<b>決まりごと（手順・書き方）</b>のことです。</p>
+    <div class="eg"><b>たとえ</b>：電話で「もしもし」から始めて、用件を話し、「失礼します」で切る、という<b>マナー</b>のようなものです。双方が同じ決まりを守るから、会話が成立します。</div>
+    <p><b>HTTP の決まり</b></p>
+    <ul>
+      <li>必ず<b>クライアントから</b>「リクエスト」を送り、サーバーが「レスポンス」を返す。</li>
+      <li>リクエストには、<b>メソッド</b>（GET など）・<b>URL</b>・ヘッダー・本文を書く。</li>
+      <li>レスポンスには、<b>ステータスコード</b>（200 など）・ヘッダー・本文を書く。</li>
+      <li>1 回ごとのやり取りは独立していて、前の内容を覚えていない（ステートレス）。</li>
+    </ul>
+  </div></div>
+</section>
+
+<section class="q" id="q5">
+  <div class="qhead"><span class="qno">Q5</span><span class="qtitle">HTTPとHTTPSの違い</span></div>
+  <p class="qtext">HTTPとHTTPSの違いは何ですか？なぜ現在のWebサイトはほぼすべてHTTPSを使用していますか？</p>
+  <div class="msg"><div class="avatar">答</div><div class="bubble">
+    <p><b>HTTPS ＝ HTTP ＋ TLS（暗号化）</b>です。HTTP の通信を、暗号化して送ります。</p>
+    <table>
+      <tr><th></th><th>HTTP</th><th>HTTPS</th></tr>
+      <tr><td>通信の内容</td><td>そのまま（誰でも読める）</td><td><b>暗号化</b>される</td></tr>
+      <tr><td>改ざん</td><td>途中で書き換えられても気づけない</td><td>改ざんを検知できる</td></tr>
+      <tr><td>相手の確認</td><td>できない（偽サイトかもしれない）</td><td><b>証明書</b>で、本物のサーバーだと確認できる</td></tr>
+    </table>
+    <div class="eg"><b>たとえ</b>：HTTP は<b>はがき</b>（配達の途中で誰でも読める）、HTTPS は<b>封をした書留</b>（中身が見えず、本人確認もある）です。</div>
+    <p><b>ほぼすべてが HTTPS な理由</b></p>
+    <ul>
+      <li>パスワードや個人情報の<b>盗聴・改ざんを防ぐ</b>ため（カフェの Wi-Fi など、途中の経路は信用できない）。</li>
+      <li>ブラウザが、HTTP のサイトに「保護されていない通信」と警告を出す。</li>
+      <li>最近のブラウザの多くの機能が、HTTPS を必須にしている。</li>
+      <li>証明書が無料で取れるようになり（Let's Encrypt など）、導入の壁が下がった。</li>
+    </ul>
+    <div class="app"><b>このアプリでは</b>：開発中は HTTP（<code>localhost</code>）です。通信が自分の PC の外に出ないので、盗聴の心配がないためです。<b>インターネットに公開するなら、HTTPS は必須</b>です。</div>
+  </div></div>
+</section>
+
+<section class="q" id="q6">
+  <div class="qhead"><span class="qno">Q6</span><span class="qtitle">リクエストとレスポンス</span></div>
+  <p class="qtext">Webにおける「リクエスト」と「レスポンス」の関係を、日常生活の例えを使って説明してください。</p>
+  <div class="msg"><div class="avatar">答</div><div class="bubble">
+    <div class="eg"><b>レストランで注文する</b>のと同じです。<br>
+      お客さん（ブラウザ）が、店員に「<b>カレーをください</b>」と注文する ＝ <b>リクエスト</b>。<br>
+      店員（サーバー）が、「<b>お待たせしました、カレーです</b>」と料理を出す、または「<b>すみません、売り切れです</b>」と答える ＝ <b>レスポンス</b>。</div>
+    <ul>
+      <li>必ず<b>お客さんから</b>始まります（店員が勝手に料理を持ってくることはない）。</li>
+      <li>注文には「何を」（URL）と「どうしたいか」（メソッド）が含まれます。</li>
+      <li>返事には、結果（成功・失敗の番号 ＝ ステータスコード）と、中身（料理 ＝ データ）が含まれます。</li>
+    </ul>
+    <div class="app"><b>このアプリでは</b>：画面を開くと、ブラウザが「カードの一覧をください」（<code>GET /api/cards</code>）とリクエストし、サーバーが全カードの JSON を、レスポンスとして返します。</div>
+  </div></div>
+</section>
+
+<section class="q" id="q7">
+  <div class="qhead"><span class="qno">Q7</span><span class="qtitle">HTTPメソッド</span></div>
+  <p class="qtext">このアプリのAPIでは GET・POST・PUT・DELETE・PATCH を使っています。これらの「HTTPメソッド」とは何ですか？日常生活の例えで、それぞれの違いを説明してください。</p>
+  <div class="msg"><div class="avatar">答</div><div class="bubble">
+    <p>HTTP メソッドは、リクエストで「<b>その URL に対して、何をしたいか</b>」を表す<b>動詞</b>です。</p>
+    <div class="eg"><b>たとえ</b>：<b>壁のホワイトボードに貼った付箋</b>を操作するところを想像してください。</div>
+    <table>
+      <tr><th>メソッド</th><th>たとえ</th><th>このアプリでの例</th></tr>
+      <tr><td><b>GET</b></td><td>ボードを<b>見る</b>（見るだけで、何も変わらない）</td><td><code>GET /api/cards</code>（一覧）</td></tr>
+      <tr><td><b>POST</b></td><td>新しい付箋を<b>貼る</b>（または「並べ替えて」と依頼する）</td><td><code>POST /api/cards</code>（登録）、<code>POST /api/columns/todo/sort</code></td></tr>
+      <tr><td><b>PUT</b></td><td>付箋の内容を、新しい内容に<b>丸ごと書き直す</b></td><td><code>PUT /api/cards/7</code>（編集）</td></tr>
+      <tr><td><b>PATCH</b></td><td>付箋の<b>一部だけ</b>直す（場所だけ動かす）</td><td><code>PATCH /api/cards/7/move</code>（移動）</td></tr>
+      <tr><td><b>DELETE</b></td><td>付箋を<b>はがして捨てる</b></td><td><code>DELETE /api/cards/7</code>（削除）</td></tr>
+    </table>
+    <p><b>PUT と PATCH の違い</b>：PUT は「全体を置き換える」、PATCH は「一部だけを変える」。<b>GET は何も変えない</b>ので、何度呼んでも安全です。</p>
+  </div></div>
+</section>
+
+<section class="q" id="q8">
+  <div class="qhead"><span class="qno">Q8</span><span class="qtitle">HTTPステータスコード</span></div>
+  <p class="qtext">サーバーからの返事には「ステータスコード」という3桁の数字が含まれます。200・201・400・404・500 はそれぞれ何を意味しますか？</p>
+  <div class="msg"><div class="avatar">答</div><div class="bubble">
+    <table>
+      <tr><th>コード</th><th>名前</th><th>意味</th><th>このアプリの例</th></tr>
+      <tr><td><b>200</b></td><td>OK</td><td>成功しました</td><td>カード一覧・編集・移動の成功</td></tr>
+      <tr><td><b>201</b></td><td>Created</td><td>新しく<b>作成</b>できました</td><td>カードの登録の成功</td></tr>
+      <tr><td><b>400</b></td><td>Bad Request</td><td>送られた内容が<b>正しくない</b>（クライアントの間違い）</td><td>タイトルが空、日付の形式違い</td></tr>
+      <tr><td><b>404</b></td><td>Not Found</td><td>対象が<b>見つからない</b></td><td>存在しないカードの id、存在しない URL</td></tr>
+      <tr><td><b>500</b></td><td>Internal Server Error</td><td><b>サーバー内部</b>の失敗（作った側のバグ）</td><td>想定外の失敗（そうならないよう、400 で止めている）</td></tr>
+    </table>
+    <p><b>最初の桁で大きく分かれます</b>：2xx ＝ 成功、3xx ＝ 転送、<b>4xx ＝ クライアントの間違い</b>、<b>5xx ＝ サーバーの間違い</b>。</p>
+    <p>このアプリには、ほかに 204（削除の成功。返すものなし）、403（許可されない Host）、405（そのメソッドは使えない）、413（本文が大きすぎる）、415（形式が違う）もあります。</p>
+  </div></div>
+</section>
+
+<section class="q" id="q9">
+  <div class="qhead"><span class="qno">Q9</span><span class="qtitle">JSONとは</span></div>
+  <p class="qtext">フロントエンドとバックエンド間でデータをやり取りする際に「JSON」という形式が使われています。JSONとは何ですか？なぜ広く使われていますか？</p>
+  <div class="msg"><div class="avatar">答</div><div class="bubble">
+    <p><b>JSON（JavaScript Object Notation）</b>は、データを<b>文字で表す形式</b>です。「項目名: 値」の組み合わせで書きます。</p>
+    <p><code>{ "title": "牛乳を買う", "priority": "high", "dueDate": "2026-12-25", "description": null }</code></p>
+    <p>値には、文字列・数値・真偽（true/false）・null・配列（<code>[...]</code>）・入れ子のオブジェクトを使えます。</p>
+    <p><b>広く使われている理由</b></p>
+    <ul>
+      <li><b>人が読める</b>文字なので、中身を目で確認しやすい（デバッグが楽）。</li>
+      <li><b>軽くて簡単</b>。同じことを表す XML より短い。</li>
+      <li>JavaScript で、そのまま扱える（ブラウザの標準機能）。</li>
+      <li><b>ほぼすべてのプログラミング言語</b>が対応している。Java（バックエンド）と JavaScript（画面）のように、<b>違う言語同士</b>でも、データを受け渡せる。</li>
+    </ul>
+    <div class="app"><b>このアプリでは</b>：API のリクエストとレスポンスはすべて JSON です。エラーも <code>{ "message": "…", "errors": [] }</code> という決まった JSON で返します。</div>
+  </div></div>
+</section>
+
+<section class="q" id="q10">
+  <div class="qhead"><span class="qno">Q10</span><span class="qtitle">APIとは</span></div>
+  <p class="qtext">このアプリではフロントエンドがバックエンドのAPIを呼び出してデータを取得しています。</p>
+  <ul class="qtext"><li>APIとは何ですか？</li><li>なぜ直接データベースにアクセスしないのですか？</li></ul>
+  <div class="msg"><div class="avatar">答</div><div class="bubble">
+    <p><b>API（Application Programming Interface）</b>は、プログラム同士が、お互いの機能を呼び出すための<b>窓口と約束事</b>です。</p>
+    <div class="eg"><b>たとえ</b>：レストランの<b>注文窓口とメニュー</b>です。お客さんは、メニューにある注文の仕方だけを知っていればよく、<b>厨房の中に入る必要はありません</b>。</div>
+    <p><b>なぜ、画面から直接データベースに触らないのか</b></p>
+    <ol>
+      <li><b>安全のため</b>：画面のコードは、利用者のブラウザに渡ります。データベースのパスワードを画面に置けば、誰でも見られます。また、誰でも全データを消せてしまいます。</li>
+      <li><b>ルールを 1 か所に集めるため</b>：入力チェック、並び順の振り直し、トランザクション、同時操作の制御などの<b>業務ルール</b>を、サーバー側に 1 か所だけ書けば、すべての画面から守られます。</li>
+      <li><b>データベースの変更を隠せる</b>：テーブルの作りを変えても、API の形が同じなら、画面は直さなくて済みます。</li>
+      <li>そもそも、ブラウザは PostgreSQL と直接は話せません（ブラウザが話せるのは HTTP です）。</li>
+    </ol>
+  </div></div>
+</section>
+
+<section class="q" id="q11">
+  <div class="qhead"><span class="qno">Q11</span><span class="qtitle">CORSとは</span></div>
+  <p class="qtext">フロントエンド（5173）からバックエンド（8080）にアクセスする際、「CORS」という仕組みが関係します。CORSとは何のためにありますか？</p>
+  <div class="msg"><div class="avatar">答</div><div class="bubble">
+    <p><b>CORS（Cross-Origin Resource Sharing）</b>は、<b>別のオリジンのサーバーに、ブラウザからアクセスしてよいかを、サーバー側が許可する仕組み</b>です。</p>
+    <p><b>オリジン</b> ＝ プロトコル ＋ ホスト名 ＋ ポート番号。<code>http://localhost:5173</code> と <code>http://localhost:8080</code> は、ポートが違うので<b>別オリジン</b>です。</p>
+    <p><b>何のためにあるか</b>：ブラウザには、既定で「<b>別のオリジンへの通信結果を、勝手に読ませない</b>」というルール（同一オリジンポリシー）があります。もしなければ、<b>悪意あるサイトを開いただけで</b>、そのサイトのスクリプトが、あなたのブラウザを使って、ログイン中の別のサイトのデータを読んだり、操作したりできてしまいます。<br>
+    サーバーが「このオリジンからのアクセスは許可する」と、応答のヘッダー（<code>Access-Control-Allow-Origin</code>）で<b>明示したときだけ</b>、ブラウザが通信を許します。</p>
+    <div class="app"><b>このアプリでは</b>：開発中は、Vite のプロキシで <code>/api</code> のリクエストを 8080 に中継しています。ブラウザからは「同じ 5173 に話している」ように見えるため、<b>CORS の設定が要りません</b>。<br>
+    <b>補足</b>：CORS は<b>ブラウザの</b>仕組みで、curl などには効きません。サーバーを守るには、別に、サーバー側の検査（このアプリでは Host の検査や入力チェック）が必要です。</div>
+  </div></div>
+</section>
+
+<section class="q" id="q12">
+  <div class="qhead"><span class="qno">Q12</span><span class="qtitle">クライアントとサーバー</span></div>
+  <p class="qtext">「クライアント」と「サーバー」とは何ですか？このアプリの構成の中で、ブラウザ・バックエンド・データベースは、それぞれどちらですか？</p>
+  <div class="msg"><div class="avatar">答</div><div class="bubble">
+    <p><b>クライアント</b>＝サービスを<b>要求する側</b>、<b>サーバー</b>＝サービスを<b>提供する側</b>です。<b>機械の種類ではなく、役割</b>の呼び名です。</p>
+    <table>
+      <tr><th>もの</th><th>役割</th><th>理由</th></tr>
+      <tr><td>ブラウザ</td><td><b>クライアント</b></td><td>バックエンドに「カードをください」と要求する</td></tr>
+      <tr><td>バックエンド（Spring Boot）</td><td><b>サーバー</b>（ただし、DB に対してはクライアント）</td><td>ブラウザの要求に答える。そのために、DB へ「データをください」と要求する</td></tr>
+      <tr><td>データベース（PostgreSQL）</td><td><b>サーバー</b></td><td>バックエンドの要求に答えて、データを渡す・保存する</td></tr>
+    </table>
+    <p>同じものが、<b>相手によって、クライアントにもサーバーにもなる</b>ことがポイントです（バックエンドがその例）。</p>
+  </div></div>
+</section>
+
+<!-- ============================ 第2章 ============================ -->
+<div class="chapter" id="c2">第2章　Webアプリケーションの構造（8問）</div>
+
+<section class="q" id="q13">
+  <div class="qhead"><span class="qno">Q13</span><span class="qtitle">フロントエンドとバックエンド</span></div>
+  <p class="qtext">「フロントエンド」と「バックエンド」の違いを説明してください。このアプリではそれぞれ何を担当していますか？</p>
+  <div class="msg"><div class="avatar">答</div><div class="bubble">
+    <p><b>フロントエンド</b>：利用者が<b>直接見て、触る部分</b>。ブラウザの中で動く。<br>
+       <b>バックエンド</b>：利用者からは<b>見えない裏側</b>。サーバーで動き、データの管理や業務のルールを担当する。</p>
+    <div class="eg"><b>たとえ</b>：レストランの<b>ホール</b>（接客・見た目）と<b>厨房</b>（調理・在庫の管理）です。</div>
+    <table>
+      <tr><th></th><th>フロントエンド</th><th>バックエンド</th></tr>
+      <tr><td>技術</td><td>React ＋ TypeScript</td><td>Java ＋ Spring Boot</td></tr>
+      <tr><td>担当</td><td>・カードや列の表示<br>・ボタン・ダイアログ・ドラッグ操作<br>・入力のかんたんなチェック（タイトルが空など）<br>・エラーのメッセージ表示</td><td>・API の受付（URL とメソッド）<br>・入力の<b>本格的な</b>チェック<br>・並び順の計算、移動、削除後の詰め直し<br>・データベースへの保存・取得<br>・同時操作の制御、エラーの整形</td></tr>
+    </table>
+  </div></div>
+</section>
+
+<section class="q" id="q14">
+  <div class="qhead"><span class="qno">Q14</span><span class="qtitle">3層構造</span></div>
+  <p class="qtext">このアプリはフロントエンド・バックエンド・データベースの3層構造です。なぜこのように役割を分けるのですか？1つのプログラムですべてをやらない理由を説明してください。</p>
+  <div class="msg"><div class="avatar">答</div><div class="bubble">
+    <p>役割ごとに分けると、<b>変更・安全・テスト・再利用</b>の面で、大きな利点があるからです。</p>
+    <ol>
+      <li><b>変更の影響を小さくできる</b>：データベースの作りを変えても、画面は直さなくて済みます。画面のデザインを変えても、バックエンドは変わりません。</li>
+      <li><b>安全</b>：データベースは外から直接触れず、必ずバックエンドを通る。パスワードなどの秘密も、サーバー側に置ける。</li>
+      <li><b>テストしやすい</b>：層ごとに、別々にテストできる（このアプリでも、DB なしの速いテストと、DB を使うテストを分けています）。</li>
+      <li><b>再利用</b>：同じ API を、スマホアプリなど別の画面からも使える。</li>
+      <li><b>分担しやすい</b>：画面担当・サーバー担当・DB 担当が、並行して作業できる。</li>
+    </ol>
+    <p><b>1 つのプログラムに全部書くと</b>、画面の変更がデータの処理を壊す、どこを直せばよいか分からない、DB のパスワードが画面に漏れる、テストが書けない、といった問題が起きます。</p>
+    <div class="app"><b>実例</b>：「位置の振り直し」の処理を、バックエンドの Service という 1 か所に集めていたので、同時操作のバグ（位置の重複・デッドロック）は、<b>その 1 か所に「順番待ちの札」を足すだけ</b>で直せました。画面は 1 行も直していません。</div>
+  </div></div>
+</section>
+
+<section class="q" id="q15">
+  <div class="qhead"><span class="qno">Q15</span><span class="qtitle">データの流れ</span></div>
+  <p class="qtext">ユーザーが「新しいタスクを作成」ボタンを押してから、データベースに保存され、画面に反映されるまでの流れを、順を追って説明してください。<br>（このアプリでは「列の ＋カード追加」から「追加」ボタンまでの流れです）</p>
+  <div class="msg"><div class="avatar">答</div><div class="bubble">
+    <ol>
+      <li><b>画面</b>：「＋ カード追加」を押す → ダイアログが開き、タイトルなどを入力して「追加」を押す。</li>
+      <li><b>画面でかんたんなチェック</b>：タイトルが空なら、API を呼ばずに「タイトルを入力してください」と表示して止める。</li>
+      <li><b>リクエスト送信</b>：ブラウザが <code>POST /api/cards</code> に、JSON（タイトル・優先度・列など）を送る。</li>
+      <li><b>中継</b>：開発サーバー（Vite、5173）が、<code>/api</code> のリクエストをバックエンド（8080）に転送する。</li>
+      <li><b>入口の関門</b>：Host の検査と、本文サイズの上限（16 KB）を確認する。</li>
+      <li><b>受付（Controller）</b>：JSON を Java のオブジェクトに変換し、<b>入力のルール</b>（必須・文字数・NUL 文字・期限の範囲）を検査する。違反なら 400 を返して終了。</li>
+      <li><b>仕事係（Service）</b>：「順番待ちの札」を取り、その列の末尾の位置を調べて、カードを作る。</li>
+      <li><b>倉庫係（Repository）</b>：SQL の <code>INSERT</code> で、PostgreSQL に保存する。<b>id と作成日時は、DB が付ける</b>。</li>
+      <li><b>レスポンス</b>：<b>201 Created</b> と、保存されたカード（id つき）の JSON を返す。</li>
+      <li><b>画面に反映</b>：受け取ったカードを、画面の持つ一覧（state）の末尾に足す → React が自動で描き直し、ダイアログが閉じて、列に新しいカードが現れる。</li>
+    </ol>
+    <p><b>失敗したとき</b>：入力ミス（400）なら、入力欄の下に項目ごとのメッセージ。通信できない場合は、「サーバーにつながりませんでした」と表示します（入力した内容は消さない）。</p>
+  </div></div>
+</section>
+
+<section class="q" id="q16">
+  <div class="qhead"><span class="qno">Q16</span><span class="qtitle">エンドポイントとURL設計</span></div>
+  <p class="qtext">このアプリには <code>/api/tasks</code> と <code>/api/tasks/{id}</code> のAPIがあります。このようなURL設計の考え方を説明してください。<code>{id}</code> の部分は何ですか？<br>（実際のアプリでは、<code>tasks</code> は <code>cards</code> です：<code>/api/cards</code>、<code>/api/cards/{id}</code>）</p>
+  <div class="msg"><div class="avatar">答</div><div class="bubble">
+    <p><b>REST という考え方</b>：<b>URL は「もの（リソース）」を表し、「何をするか」は HTTP メソッドで表す</b>。</p>
+    <ul>
+      <li><code>/api/cards</code> ＝ カードの<b>集まり</b>（複数形の名詞）。<code>GET</code>で一覧、<code>POST</code>で新規登録。</li>
+      <li><code>/api/cards/{id}</code> ＝ <b>特定の 1 枚</b>のカード。<code>PUT</code>で編集、<code>DELETE</code>で削除。</li>
+    </ul>
+    <p><b>{id} とは</b>：URL の中の<b>可変の部分（パス変数）</b>で、「どのカードか」を特定する番号です。実際には、<code>/api/cards/7</code> のように、<b>具体的な番号に置き換えて</b>呼びます。サーバー側（Spring）は、これを変数として受け取り、その番号のカードを探します。数字でないもの（<code>/api/cards/abc</code>）は、400 のエラーにしています。</p>
+    <p><b>良い設計のポイント</b></p>
+    <ul>
+      <li>URL に動詞を入れない（<code>/api/deleteCard</code> ではなく、<code>DELETE /api/cards/7</code>）。同じ URL でも、メソッドで操作が変わる。</li>
+      <li>名詞は<b>複数形</b>で統一する。見ただけで何の API か分かる。</li>
+      <li>先頭の <code>/api</code> で、画面のページと API を区別する（開発サーバーの中継の振り分けにも使っている）。</li>
+      <li>なお、<code>/api/cards/{id}/move</code> や <code>/api/columns/{status}/sort</code> のように、「操作」を表す部分を足したものもあります（移動や並び替えは、単純な作成・更新に当てはまらない操作のため）。</li>
+    </ul>
+  </div></div>
+</section>
+
+<section class="q" id="q17">
+  <div class="qhead"><span class="qno">Q17</span><span class="qtitle">同期処理と非同期処理</span></div>
+  <p class="qtext">「同期処理」と「非同期処理」の違いを、日常生活の例えで説明してください。なぜWeb通信では非同期処理が必要ですか？</p>
+  <div class="msg"><div class="avatar">答</div><div class="bubble">
+    <div class="eg">
+      <b>同期処理</b> ＝ <b>電話</b>。相手が出て、話が終わるまで、<b>他のことができません</b>。<br>
+      <b>非同期処理</b> ＝ <b>メールや LINE</b>。送ったら、<b>他の用事を続け</b>、返事が来たら対応します。
+    </div>
+    <p><b>Web 通信で非同期が必要な理由</b></p>
+    <ul>
+      <li>ネットワーク通信は、<b>時間がかかる</b>（数十ミリ秒〜数秒、失敗することもある）。</li>
+      <li>ブラウザの JavaScript は、基本的に<b>1 つの流れ</b>で動きます。通信を同期で待つと、<b>その間、画面が固まり、クリックもスクロールもできなく</b>なります。</li>
+      <li>非同期なら、通信を依頼して、待っている間も画面を操作でき、結果が届いたら画面を更新できる。</li>
+    </ul>
+    <div class="app"><b>このアプリでは</b>：<code>fetch</code> と <code>async / await</code> で、非同期に通信しています。<br>
+    ・画面を開くと「よみこみ中…」を出しながら、カード一覧を取得する。<br>
+    ・カードをドラッグで動かすと、<b>先に画面を動かし</b>、保存の結果は<b>あとから</b>受け取る（失敗したら元に戻す）。<br>
+    ・ただし、保存している最中の<b>二重操作は止めています</b>（非同期だと、待っている間に、次の操作ができてしまうため）。</div>
+  </div></div>
+</section>
+
+<section class="q" id="q18">
+  <div class="qhead"><span class="qno">Q18</span><span class="qtitle">SPA（シングルページアプリケーション）</span></div>
+  <p class="qtext">このアプリはReactで作られたSPAです。従来のWebサイト（ページ遷移するもの）と何が違いますか？</p>
+  <div class="msg"><div class="avatar">答</div><div class="bubble">
+    <table>
+      <tr><th></th><th>従来の Web サイト</th><th>SPA</th></tr>
+      <tr><td>操作したとき</td><td>リンクやボタンのたびに、サーバーが<b>新しい HTML を作って返し</b>、ページ全体を<b>読み込み直す</b></td><td>最初に HTML と JavaScript を<b>1 回だけ</b>読み込む。以降は、<b>必要なデータ（JSON）だけ</b>を API で受け取り、<b>画面の一部だけ</b>を書き換える</td></tr>
+      <tr><td>体感</td><td>ページが切り替わる（一瞬、白くなる）</td><td>アプリのように、スムーズ</td></tr>
+      <tr><td>状態</td><td>ページが変わると、消えやすい</td><td>画面の中に保てる</td></tr>
+    </table>
+    <p><b>SPA の長所</b>：操作が速くて軽く感じる。ドラッグ&ドロップなど、複雑な操作を作りやすい。<br>
+       <b>短所</b>：初回の読み込みが重い。JavaScript が必須。検索エンジンに情報が伝わりにくい場合がある。</p>
+    <div class="app"><b>このアプリでは</b>：1 つの画面だけで、カードを追加・編集・削除・移動しても、<b>ページ全体は読み直さず</b>、変わったカードだけを更新します。</div>
+  </div></div>
+</section>
+
+<section class="q" id="q19">
+  <div class="qhead"><span class="qno">Q19</span><span class="qtitle">入力チェック（バリデーション）の多重防御</span></div>
+  <p class="qtext">入力チェックはフロントエンドとバックエンドの両方で行うべきと言われています。なぜ片方だけでは不十分なのですか？</p>
+  <div class="msg"><div class="avatar">答</div><div class="bubble">
+    <p>2 つのチェックは、<b>目的が違う</b>からです。</p>
+    <table>
+      <tr><th></th><th>フロントエンドのチェック</th><th>バックエンドのチェック</th></tr>
+      <tr><td>目的</td><td><b>親切</b>：入力ミスを、すぐ、分かりやすく教える</td><td><b>守り</b>：不正なデータを、絶対に通さない</td></tr>
+      <tr><td>信頼できるか</td><td><b>信頼できない</b>（利用者の PC で動くので、回避・改ざんできる）</td><td><b>信頼できる</b>（自分たちの管理下）</td></tr>
+    </table>
+    <ul>
+      <li><b>フロントだけ</b>だと：開発者ツールや <code>curl</code> で、画面を通さず直接 API を叩かれたら、チェックは<b>素通り</b>します。悪意のある入力も、不正なデータも入ります。</li>
+      <li><b>バックエンドだけ</b>だと：安全ですが、送信してからでないと間違いが分からず、<b>利用者にとって不親切</b>で、無駄な通信も増えます。</li>
+    </ul>
+    <p>さらに、データベースの制約（NOT NULL・CHECK など）が、<b>最後の砦</b>として、3 つ目の防御になります（<b>多重防御</b>）。</p>
+    <div class="app"><b>実例</b>：タイトルが空のとき、画面は「タイトルを入力してください」とすぐ教えます。ところが、<code>curl</code> で NUL 文字（PostgreSQL が保存できない文字）を送ると、画面のチェックを通り抜けて、<b>以前は 500 エラー</b>になっていました。そこで、バックエンドの入口で 400 にしました。</div>
+  </div></div>
+</section>
+
+<section class="q" id="q20">
+  <div class="qhead"><span class="qno">Q20</span><span class="qtitle">エラーハンドリング</span></div>
+  <p class="qtext">API呼び出しが失敗した場合（ネットワーク障害やサーバーエラーなど）、アプリはどのように対処すべきですか？</p>
+  <div class="msg"><div class="avatar">答</div><div class="bubble">
+    <p>「失敗は、必ず起きるもの」として、<b>次の点</b>を押さえて作ります。</p>
+    <ol>
+      <li><b>失敗の種類を区別する</b>：入力ミス（400）、対象がない（404）、通信できない・サーバー障害（500 など）は、対処が違う。</li>
+      <li><b>利用者に、分かりやすく伝える</b>：「エラーが発生しました」ではなく、原因に合った言葉で、次にどうすればよいかを書く。</li>
+      <li><b>データを壊さない</b>：失敗したのに、画面だけ更新されたままにしない。</li>
+      <li><b>やり直せるようにする</b>：入力した内容を残し、ボタンをもう一度押せるようにする。二重送信は防ぐ。</li>
+      <li><b>原因を記録する</b>：開発者向けには、ログ（コンソール）に詳細を残す。ただし、<b>内部の情報（SQL など）は、利用者に見せない</b>。</li>
+    </ol>
+    <div class="app"><b>このアプリでは</b>
+      <ul>
+        <li>入力ミス（400）：入力欄の下に、項目ごとのメッセージ。</li>
+        <li>カードが見つからない（404）：「このカードは見つかりませんでした。ページを読み込み直してね」。</li>
+        <li>通信できない・サーバー障害：「サーバーにつながりませんでした。しばらくしてからもう一度ためしてね」。一覧を取得できないときは、画面にエラーの帯を表示。</li>
+        <li><b>カードの移動に失敗したら、画面を動かす前の状態に戻し</b>、データベースと食い違わせない。</li>
+        <li>サーバー側は、想定外の失敗でも、<b>決まった形の JSON</b>（<code>{ message, errors }</code>）で返し、内部の情報は出さずに、ログにだけ残す。</li>
+      </ul>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============================ 第3章 ============================ -->
+<div class="chapter" id="c3">第3章　データベースの基礎（8問）</div>
+
+<section class="q" id="q21">
+  <div class="qhead"><span class="qno">Q21</span><span class="qtitle">データベースとは</span></div>
+  <p class="qtext">データベースとは何ですか？ExcelやCSVで保存する方法と比べて何が優れていますか？</p>
+  <div class="msg"><div class="avatar">答</div><div class="bubble">
+    <p>データベースは、<b>データを整理して保存し、安全・正確・高速に、検索・追加・更新・削除できるようにする仕組み</b>（管理するソフトも含めて、DBMS）です。</p>
+    <table>
+      <tr><th>観点</th><th>Excel / CSV</th><th>データベース</th></tr>
+      <tr><td>同時アクセス</td><td>複数人が同時に編集すると、<b>上書き</b>や衝突が起きる</td><td>ロックとトランザクションで、<b>同時に更新しても壊れない</b></td></tr>
+      <tr><td>データの正しさ</td><td>何でも入れられる（空欄、文字と数字の混在）</td><td><b>型や制約</b>で、不正な値を拒否できる</td></tr>
+      <tr><td>検索の速さ</td><td>全部読み込む。大量だと遅い</td><td><b>インデックス</b>で、大量でも速い</td></tr>
+      <tr><td>関連づけ</td><td>難しい</td><td>テーブル同士を結びつけて（JOIN）検索できる</td></tr>
+      <tr><td>権限・障害対応</td><td>ファイル単位</td><td>ユーザーごとの権限、バックアップ、障害からの復旧</td></tr>
+      <tr><td>複数のアプリから</td><td>ファイルの共有が必要</td><td>ネットワーク越しに、安全に共有できる</td></tr>
+    </table>
+    <div class="app"><b>実例</b>：このアプリで、カードを同時に 20 件登録すると、位置（position）が重複する問題がありました。データベースの<b>ロックの仕組み</b>を使って直しました。CSV では、こうした同時操作を安全に扱うのが、とても難しいです。</div>
+  </div></div>
+</section>
+
+<section class="q" id="q22">
+  <div class="qhead"><span class="qno">Q22</span><span class="qtitle">テーブル・行・列</span></div>
+  <p class="qtext">テーブル・行（レコード）・列（カラム）を、Excel のシートに例えて説明してください。tasks テーブルで具体例も挙げてください。<br>（実際のアプリでは、<code>tasks</code> は <code>cards</code> テーブルです）</p>
+  <div class="msg"><div class="avatar">答</div><div class="bubble">
+    <table>
+      <tr><th>用語</th><th>Excel でいうと</th><th>意味</th></tr>
+      <tr><td><b>テーブル</b></td><td><b>1 枚のシート</b></td><td>同じ種類のデータを集めた表（<code>cards</code> テーブル ＝ カードの一覧表）</td></tr>
+      <tr><td><b>行（レコード）</b></td><td><b>1 行</b></td><td>データ 1 件（カード 1 枚）</td></tr>
+      <tr><td><b>列（カラム）</b></td><td><b>1 列（見出しのある縦の並び）</b></td><td>データの 1 つの項目（タイトル、優先度など）</td></tr>
+    </table>
+    <p><b>cards テーブルの例</b>（イメージ）</p>
+    <table>
+      <tr><th>id</th><th>title</th><th>priority</th><th>due_date</th><th>status</th><th>position</th></tr>
+      <tr><td>1</td><td>牛乳を買う</td><td>medium</td><td>（なし）</td><td>todo</td><td>0</td></tr>
+      <tr><td>2</td><td>レポートを書く</td><td>high</td><td>2026-12-25</td><td>doing</td><td>0</td></tr>
+      <tr><td>3</td><td>部屋を掃除する</td><td>low</td><td>（なし）</td><td>done</td><td>0</td></tr>
+    </table>
+    <p>この表で、<b>1 行目が 1 枚のカード</b>（行）、<code>title</code> は「タイトル」という<b>列</b>、表全体が<b>テーブル</b>です。</p>
+    <p>Excel との違いは、<b>列ごとに、型（文字・数字・日付）と制約（必須、決まった値だけ）を決められる</b>ことです。</p>
+  </div></div>
+</section>
+
+<section class="q" id="q23">
+  <div class="qhead"><span class="qno">Q23</span><span class="qtitle">主キー（PRIMARY KEY）</span></div>
+  <p class="qtext">tasks テーブルの <code>id</code> は主キーです。主キーとは何ですか？なぜ必要ですか？</p>
+  <div class="msg"><div class="avatar">答</div><div class="bubble">
+    <p><b>主キー</b>は、テーブルの<b>1 行を、他と区別して特定するための列</b>です。<b>重複せず、空（NULL）でもない</b>値でなければなりません。</p>
+    <div class="eg"><b>たとえ</b>：<b>学籍番号</b>や<b>マイナンバー</b>です。同姓同名の人がいても、番号で、1 人を確実に特定できます。</div>
+    <p><b>なぜ必要か</b></p>
+    <ul>
+      <li>同じタイトルのカードがあっても、<b>どの 1 枚か</b>を特定して、編集・削除・移動できる（<code>/api/cards/7</code> の <code>7</code> が主キー）。</li>
+      <li>他のテーブルから、「この行」と参照できる（外部キー）。</li>
+      <li>主キーには、自動で<b>インデックス</b>が付き、検索が速い。</li>
+    </ul>
+    <div class="app"><b>このアプリでは</b>：<code>id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY</code>。<b>データベースが、自動で連番を振る</b>ので、アプリ側で重複を気にしなくてよい。</div>
+  </div></div>
+</section>
+
+<section class="q" id="q24">
+  <div class="qhead"><span class="qno">Q24</span><span class="qtitle">CRUD操作</span></div>
+  <p class="qtext">CRUDとは何の略ですか？それぞれがこのアプリのどの機能に対応するか説明してください。</p>
+  <div class="msg"><div class="avatar">答</div><div class="bubble">
+    <p><b>CRUD ＝ Create（作成）・Read（読み取り）・Update（更新）・Delete（削除）</b>。データに対する、基本の 4 つの操作です。</p>
+    <table>
+      <tr><th>操作</th><th>このアプリの機能</th><th>HTTP</th><th>SQL</th></tr>
+      <tr><td><b>Create</b></td><td>カードの登録（＋ カード追加）</td><td>POST <code>/api/cards</code></td><td>INSERT</td></tr>
+      <tr><td><b>Read</b></td><td>カード一覧の表示</td><td>GET <code>/api/cards</code></td><td>SELECT</td></tr>
+      <tr><td><b>Update</b></td><td>カードの編集、別の列への移動、列の並び替え</td><td>PUT <code>/api/cards/{id}</code>、PATCH <code>…/move</code>、POST <code>…/sort</code></td><td>UPDATE</td></tr>
+      <tr><td><b>Delete</b></td><td>カードの削除</td><td>DELETE <code>/api/cards/{id}</code></td><td>DELETE</td></tr>
+    </table>
+    <p>ほとんどの業務アプリは、この 4 つの操作の組み合わせでできています。</p>
+  </div></div>
+</section>
+
+<section class="q" id="q25">
+  <div class="qhead"><span class="qno">Q25</span><span class="qtitle">データの制約</span></div>
+  <p class="qtext">tasks テーブルでは <code>NOT NULL</code> と <code>DEFAULT 'medium'</code> が設定されています。これらは何のためにありますか？<br>（実際のアプリでは、<code>cards</code> テーブルの <code>priority</code> 列です）</p>
+  <div class="msg"><div class="avatar">答</div><div class="bubble">
+    <p><b>NOT NULL</b>：その列を<b>空（値なし）にできない</b>という制約です。<br>
+       → タイトル・優先度・列・位置など、<b>必須の項目に、空が入るのを防ぐ</b>。アプリにバグがあっても、データベースが拒否するので、<b>データに穴ができません</b>。</p>
+    <p><b>DEFAULT 'medium'</b>：値が<b>指定されなかったとき</b>に、自動で入る<b>初期値</b>です。<br>
+       → 優先度を指定せずに登録しても、<code>medium</code>（中）になる。<code>status</code> も同様に、既定は <code>todo</code>（未着手）。入れ忘れで空になるのを防ぎ、動きが一貫する。</p>
+    <p>どちらも、<b>データの正しさを、データベース自身が守る</b>ための仕組みです。</p>
+    <div class="app"><b>このアプリでは</b>：さらに <code>CHECK</code> 制約で、<code>priority</code> は <code>high / medium / low</code>、<code>status</code> は <code>todo / doing / done</code> だけを許しています。アプリの入力チェック（Bean Validation）が破られても、<b>最後の砦</b>として働きます。</div>
+  </div></div>
+</section>
+
+<section class="q" id="q26">
+  <div class="qhead"><span class="qno">Q26</span><span class="qtitle">インデックス</span></div>
+  <p class="qtext">インデックスとは何ですか？本の索引に例えて説明してください。</p>
+  <div class="msg"><div class="avatar">答</div><div class="bubble">
+    <p><b>インデックス</b>は、データの検索を<b>速くするための、目次（索引）</b>です。</p>
+    <div class="eg"><b>本の索引</b>で考えます。「トランザクション」という言葉がどのページに出てくるかを知りたいとき、<br>
+      ・<b>索引がない</b>本：最初のページから最後まで、<b>全部めくって</b>探す（データベースでは「全件走査」）。<br>
+      ・<b>索引がある</b>本：巻末の索引で言葉を引けば、<b>ページ番号がすぐ分かる</b>。</div>
+    <p><b>代わりに、費用もかかります</b>：索引のぶん、本のページ（＝保存容量）が増えます。また、本の内容を直すたび、索引も直す必要があるので、データの追加・更新が<b>少し遅く</b>なります。だから、<b>よく検索する列だけ</b>に付けます。</p>
+    <div class="app"><b>このアプリでは</b>：<code>CREATE INDEX idx_cards_status_position ON cards (status, position)</code>。画面は、「<b>この列（status）のカードを、順番（position）どおりに</b>」取り出すことが多いので、その検索を速くしています。（主キーの <code>id</code> には、自動でインデックスが付きます。）</div>
+  </div></div>
+</section>
+
+<section class="q" id="q27">
+  <div class="qhead"><span class="qno">Q27</span><span class="qtitle">トランザクション</span></div>
+  <p class="qtext">トランザクションとは何ですか？タスクを別カラムへドラッグ移動する操作で、なぜ重要ですか？</p>
+  <div class="msg"><div class="avatar">答</div><div class="bubble">
+    <p><b>トランザクション</b>は、<b>複数の処理を、ひとまとまりとして扱い、「全部成功」か「全部なかったことに（ロールバック）」のどちらかにする</b>仕組みです。</p>
+    <div class="eg"><b>たとえ</b>：<b>銀行の振込</b>です。「A さんの口座から 1 万円を引く」と「B さんの口座に 1 万円を足す」は、<b>2 つで 1 組</b>。片方だけ成功したら、お金が消えたり増えたりします。だから、<b>両方成功するか、両方なかったことにする</b>必要があります。</div>
+    <p><b>カードの移動で重要な理由</b>：カードを別の列へ動かすと、次の<b>複数の書き込み</b>が必要です。</p>
+    <ol>
+      <li>元の列から、そのカードを取り除く</li>
+      <li>移動先の列の、指定した位置に差し込む</li>
+      <li>元の列と移動先の列の、<b>位置（position）を 0, 1, 2… に振り直す</b></li>
+    </ol>
+    <p>途中で失敗して、一部だけ保存されると、<b>位置が歯抜けになったり、重複したり</b>して、画面の並びが壊れます。トランザクション（このアプリでは <code>@Transactional</code>）で、<b>全部成功するか、全部なかったことになる</b>ようにしています。</p>
+    <div class="app"><b>関連</b>：複数の人が同時に操作したときの競合には、トランザクションだけでは足りず、<b>ロック</b>（順番待ち）も使っています（同時に 20 件登録すると、位置が重複したため）。</div>
+  </div></div>
+</section>
+
+<section class="q" id="q28">
+  <div class="qhead"><span class="qno">Q28</span><span class="qtitle">SQLとORM</span></div>
+  <p class="qtext">SQLとはどのようなものですか？ORMの役割とは何ですか？</p>
+  <div class="msg"><div class="avatar">答</div><div class="bubble">
+    <p><b>SQL</b>：データベースに、データの取得・追加・更新・削除を<b>命令するための言語</b>です。<br>
+       例：<code>SELECT * FROM cards WHERE status = 'todo' ORDER BY position;</code>（未着手のカードを、位置順に取り出す）</p>
+    <p><b>ORM（Object-Relational Mapping）</b>：データベースの<b>テーブルの行と、プログラムのオブジェクトを、自動で対応づける</b>仕組みです。<br>
+       このアプリでは、Java の <code>Card</code> クラスが <code>cards</code> テーブルの 1 行に対応し、<b>JPA / Hibernate</b> が ORM の役割をしています。</p>
+    <p><b>ORM の役割・利点</b></p>
+    <ul>
+      <li>SQL を毎回書かなくても、<code>cardRepository.findById(7)</code> のように、<b>Java のメソッドで読み書き</b>できる。</li>
+      <li>項目名の違い（<code>dueDate</code> ⇔ <code>due_date</code>）や、型の変換を自動でやってくれる。</li>
+      <li>オブジェクトの値を変えるだけで、トランザクションの終わりに<b>自動で UPDATE</b> される。</li>
+    </ul>
+    <p><b>注意</b>：ORM は、裏で SQL を作って実行しています。仕組みを知らないと、思わぬ動きにつまずきます（このアプリでも、複雑な検索は、自分で <code>@Query</code> に書きました。テストでは、更新後も<b>古い値が読めてしまう</b>落とし穴にあたりました）。<b>SQL を理解したうえで、ORM を使う</b>のが大切です。</p>
+  </div></div>
+</section>
+
+<!-- ============================ 第4章 ============================ -->
+<div class="chapter" id="c4">第4章　開発プロセスとチーム開発（4問）</div>
+
+<section class="q" id="q29">
+  <div class="qhead"><span class="qno">Q29</span><span class="qtitle">バージョン管理（Git）</span></div>
+  <p class="qtext">Gitなどのバージョン管理システムとは何ですか？なぜ必要ですか？使わないとどんな問題が起きますか？</p>
+  <div class="msg"><div class="avatar">答</div><div class="bubble">
+    <p><b>Git</b>は、ファイルの<b>変更の履歴</b>を記録・管理する仕組みです。「いつ・誰が・何を・なぜ」変えたかが残り、<b>過去の状態に戻る</b>ことも、<b>複数人の変更を統合</b>することもできます。</p>
+    <p><b>なぜ必要か</b></p>
+    <ul>
+      <li>間違えても、<b>前の状態に戻せる</b>。</li>
+      <li>誰が・いつ・なぜ変えたかが分かる（バグの原因調査）。</li>
+      <li><b>複数人が、同時に</b>別々の作業をして、あとで安全に統合できる。</li>
+      <li>ブランチで、本流に影響せず、<b>安心して実験</b>できる。</li>
+    </ul>
+    <p><b>使わないと</b></p>
+    <ul>
+      <li>「<code>最終版_修正2_本当に最終.zip</code>」のように、<b>ファイルが増殖</b>して、どれが最新か分からない。</li>
+      <li>他の人の変更を<b>上書きして消してしまう</b>。消えた内容を戻せない。</li>
+      <li>バグが入ったとき、<b>いつ・誰の変更が原因か</b>分からない。</li>
+    </ul>
+    <div class="app"><b>このアプリでは</b>：機能の追加や修正は、Issue と PR ごとに履歴が残っています。また、<code>.env</code>（パスワード）は、Git に入れないように設定しています（公開リポジトリなので、一度 Push した秘密は、履歴に残ってしまうため）。</div>
+  </div></div>
+</section>
+
+<section class="q" id="q30">
+  <div class="qhead"><span class="qno">Q30</span><span class="qtitle">ブランチとPull Request</span></div>
+  <p class="qtext">ブランチとは何ですか？Pull Request の目的は何ですか？なぜ全員が main に直接変更しないのですか？</p>
+  <div class="msg"><div class="avatar">答</div><div class="bubble">
+    <p><b>ブランチ</b>：本流（main）から<b>枝分かれした、作業用の並行ライン</b>です。main に影響を与えずに、独立して作業できます。</p>
+    <p><b>Pull Request（PR）</b>：ブランチでの変更を、「<b>main に取り込んでください</b>」と依頼する仕組みです。目的は、</p>
+    <ul>
+      <li>変更内容を、他の人が<b>レビュー</b>（確認・指摘）できるようにする。</li>
+      <li>自動テストの結果を確認する。</li>
+      <li>なぜ変えたかの<b>議論と記録</b>を残す（Issue と結びつけられる）。</li>
+    </ul>
+    <div class="eg"><b>たとえ</b>：本の<b>清書版（main）</b>と<b>下書き（ブランチ）</b>です。下書きを、<b>編集者がチェック（PR のレビュー）</b>して、OK が出てから、清書版に反映します。</div>
+    <p><b>main に直接変更しない理由</b></p>
+    <ul>
+      <li>main を、<b>常に「動く状態」</b>に保つため。壊れた変更が、そのまま混ざるのを防ぐ。</li>
+      <li>レビューで、<b>間違いを事前に見つけられる</b>。</li>
+      <li>問題があれば、その PR 単位で<b>簡単に取り消せる</b>。</li>
+      <li>複数人が同時に main を触ると、<b>衝突</b>する。</li>
+    </ul>
+    <div class="app"><b>このアプリでは</b>：開発のルールで「main で作業しない・コミットしない・Push しない」と決め、GitHub 側でも、main への直接の Push を拒否する設定（Ruleset <code>protect-main</code>）を入れています。</div>
+  </div></div>
+</section>
+
+<section class="q" id="q31">
+  <div class="qhead"><span class="qno">Q31</span><span class="qtitle">コミットメッセージの重要性</span></div>
+  <p class="qtext">例：<code>feat: ログイン機能を追加</code>　良いコミットメッセージを書くことがなぜ重要ですか？</p>
+  <div class="msg"><div class="avatar">答</div><div class="bubble">
+    <p>コミットメッセージは、<b>未来の自分と、他の人への説明</b>だからです。コードを見ただけでは、「何をしたか」は分かっても、<b>「なぜそうしたか」</b>は分かりません。</p>
+    <p><b>重要な理由</b></p>
+    <ul>
+      <li><b>原因の調査が早い</b>：バグが出たとき、履歴を見て、「どの変更が原因か」を、すぐ絞り込める。</li>
+      <li><b>レビューしやすい</b>：変更の意図が分かる。</li>
+      <li><b>必要なら取り消せる</b>：何をしたコミットか分かるので、戻すか判断できる。</li>
+      <li><b>チームの共通理解</b>になる（新しく入った人が、履歴で経緯を学べる）。</li>
+    </ul>
+    <p><b>悪い例と良い例</b></p>
+    <ul>
+      <li>悪い例：<code>修正</code>、<code>update</code>、<code>あああ</code>（何を直したか、まったく分からない）</li>
+      <li>良い例：<code>feat: ログイン機能を追加</code>（<b>種類（feat ＝ 機能追加、fix ＝ 修正、docs ＝ 文書）＋ 内容</b>）。この書き方は「Conventional Commits」と呼ばれ、種類で履歴を分類したり、リリースの説明を自動で作ったりできます。</li>
+    </ul>
+    <div class="app"><b>このアプリでは</b>：「<code>同時操作で position が重複する・500 になる問題を直す (#27)</code>」のように、<b>何をしたかを日本語で具体的に</b>書き、末尾に Issue の番号を付けています。番号から、Issue の議論までたどれます。</div>
+  </div></div>
+</section>
+
+<section class="q" id="q32">
+  <div class="qhead"><span class="qno">Q32</span><span class="qtitle">なぜ技術的な仕組みを理解すべきか</span></div>
+  <p class="qtext">AI時代においてコードはAIが書けるようになりました。それでも、ネットワーク・データベース・Webアプリケーションの仕組みを理解する必要がある理由を、あなたの考えで述べてください。</p>
+    <div class="msg"><div class="avatar">答</div><div class="bubble">
+    <p>理由は 2 つあると考えます。</p>
+    <p><b>1. コードを理解するだけでは、全体の仕組みを理解したことにならないから。</b><br>
+    コードは「処理」を表しています。しかし、その処理が動く前提となる、ネットワーク・データベース・Web アプリの仕組みは、ライブラリなどでうまく隠されています。そのため、コードだけを読んでも、全体の仕組みは見えてきません。</p>
+    <p><b>2. AI に命令するのも、AI が作った成果物に責任を持つのも、人間だから。</b><br>
+    特に、自分が使うだけのアプリではなく、他人が使うアプリや、商用のアプリでは、責任を引き受けなければなりません。人間が説明できないアプリは、世の中に出せません。だから、仕組みを理解する必要があると考えます。</p>
+  </div></div>
+</section>
+
+</main>
+<footer>Webアプリケーション開発 ITリテラシー理解度チェック　回答　／　taskboard</footer>
+</body>
+</html>
