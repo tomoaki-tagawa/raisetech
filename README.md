@@ -78,6 +78,13 @@ npm run dev
 
 > `npm` が「スクリプトの実行が無効」と言われる場合は、`npm.cmd install`、`npm.cmd run dev` のように `.cmd` を付けてください。
 
+### コードのチェック（画面）
+
+```powershell
+cd frontend
+npm run lint    # ESLint（Hook の使い方・アクセシビリティなど）。エラーが 0 件ならOK
+```
+
 ### テスト（バックエンド）
 
 ```powershell
