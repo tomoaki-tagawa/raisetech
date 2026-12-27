@@ -78,6 +78,16 @@ npm run dev
 
 > `npm` が「スクリプトの実行が無効」と言われる場合は、`npm.cmd install`、`npm.cmd run dev` のように `.cmd` を付けてください。
 
+### テスト（バックエンド）
+
+```powershell
+cd backend
+.\mvnw.cmd test      # 速いテストだけ（Docker 不要・数秒）
+.\mvnw.cmd verify    # DB を使うテストも含めた全部（Docker Desktop の起動が必要）
+```
+
+`verify` は、テスト専用の使い捨て PostgreSQL を自動で立てて終わると消します。あなたの DB（5432）には触りません。
+
 ### 終了
 
 1. 両方のターミナルで `Ctrl + C`
