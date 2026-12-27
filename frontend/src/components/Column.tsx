@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from 'react';
+import { Fragment, useState } from 'react';
 import type { DragEvent } from 'react';
 import type { Card, SortKey, Status } from '../types';
 import { CardItem } from './CardItem';
@@ -44,10 +44,11 @@ export function Column({
   // いまマウスが指している「入る位置」（この列の上にいなければ null）
   const [dropIndex, setDropIndex] = useState<number | null>(null);
 
-  // ドラッグが終わったら（離した・やめた）、線と明るさを必ず消す
-  useEffect(() => {
-    if (draggingId === null) setDropIndex(null);
-  }, [draggingId]);
+  // ドラッグが終わったら（離した・やめた）、線と明るさを必ず消す。
+  // useEffect ではなく、描くときに直す（React 公式の書き方。描き直しが 1 回で済む）
+  if (draggingId === null && dropIndex !== null) {
+    setDropIndex(null);
+  }
 
   // マウスの高さから、「つかんだカードを除いた列で、何番目に入るか」を決める
   function indexAt(event: DragEvent<HTMLDivElement>): number {

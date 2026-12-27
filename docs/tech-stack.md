@@ -49,6 +49,7 @@
 | ドラッグ&ドロップ | ブラウザ標準の Drag and Drop API を React から使う（ライブラリなし） | 仕組みを自分で実装して学ぶため。`mock/` のコードの考え方を流用できる |
 | 見た目 | 素の CSS（フレームワークなし）。`mock/style.css` を流用 | かわいいデザインを自由に作り込める。モックのデザインをそのまま使える |
 | フォント | OS 標準フォント（外部からは読み込まない） | 外部通信をなくし、どの環境でも見た目が変わらないようにするため。丸ゴシック系（例: Hiragino Maru Gothic ProN）を優先指定し、なければ OS 標準のゴシック体で表示する |
+| コードのチェック | ESLint 10（typescript-eslint・react-hooks・jsx-a11y）。`npm run lint` | 型（`tsc`）では見つからない、Hook の使い方の落とし穴やアクセシビリティの問題を、書いた時点で指摘してくれる。`eslint-plugin-jsx-a11y` は ESLint 10 への正式対応前のため、`package.json` の `overrides` で依存の表示だけ許可している（検査は動作確認済み） |
 | テスト（任意） | Vitest + React Testing Library（予定。まだ導入していない） | Vite と相性が良い |
 
 ### 1.3 データベースと開発環境
