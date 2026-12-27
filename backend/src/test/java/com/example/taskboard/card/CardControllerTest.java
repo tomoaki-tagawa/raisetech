@@ -368,6 +368,27 @@ class CardControllerTest {
 		}
 
 		@Test
+		@DisplayName("405・415・URL なしの 404 も、{ message, errors } の形（Spring Boot 標準の形ではない）")
+		void errorBodiesAreUnified() throws Exception {
+			assertThat(mvc.delete().uri("/api/cards").exchange())
+					.hasStatus(405)
+					.bodyJson().extractingPath("$.errors").asArray().isEmpty();
+			assertThat(mvc.delete().uri("/api/cards").exchange())
+					.bodyJson().extractingPath("$.message").asString().contains("メソッド");
+			assertThat(mvc.delete().uri("/api/cards").exchange().getResponse().getHeader("Allow")).contains("POST");
+
+			assertThat(mvc.post().uri("/api/cards").contentType(MediaType.TEXT_PLAIN).content("x").exchange())
+					.hasStatus(415)
+					.bodyJson().extractingPath("$.message").asString().contains("application/json");
+
+			assertThat(mvc.get().uri("/api/nothing").exchange())
+					.hasStatus(404)
+					.bodyJson().extractingPath("$.message").isEqualTo("URL が見つかりません");
+			assertThat(mvc.get().uri("/api/nothing").exchange().getResponse().getContentAsString())
+					.doesNotContain("timestamp").doesNotContain("path");
+		}
+
+		@Test
 		@DisplayName("存在しない URL → 404")
 		void unknownUrl() {
 			assertThat(mvc.get().uri("/api/nothing").exchange()).hasStatus(404);
