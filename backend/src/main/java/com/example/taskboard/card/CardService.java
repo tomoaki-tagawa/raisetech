@@ -41,6 +41,7 @@ public class CardService {
 	// カードを1枚削除し、同じ列の残りの順番を詰める。2つを1つの処理にまとめる
 	@Transactional
 	public void delete(Long id) {
+		lockBoard();
 		Card card = cardRepository.findById(id).orElseThrow(() -> new CardNotFoundException(id));
 		cardRepository.delete(card);
 		cardRepository.closeGap(card.getStatus(), card.getPosition());
@@ -49,6 +50,7 @@ public class CardService {
 	// 指定した列の末尾にカードを1枚追加する。「末尾を調べる → 保存」を1つの処理にまとめる
 	@Transactional
 	public CardResponse create(CreateCardRequest request) {
+		lockBoard();
 		// 省略された値は、ここで初期値にする
 		String priority = request.priority() != null ? request.priority() : "medium";
 		String status = request.status() != null ? request.status() : "todo";
@@ -61,6 +63,7 @@ public class CardService {
 	// カードの4項目（タイトル・説明・優先度・期限）を書き換える。保存は、変わった値を JPA が自動で行う
 	@Transactional
 	public CardResponse update(Long id, UpdateCardRequest request) {
+		lockBoard();
 		Card card = cardRepository.findById(id).orElseThrow(() -> new CardNotFoundException(id));
 		card.edit(request.title(), request.description(), request.priority(), request.dueDate());
 		return CardResponse.from(card);
@@ -70,6 +73,7 @@ public class CardService {
 	// 「取り除く → 差し込む → 振り直す」を1つの処理にまとめる（途中で失敗したら全部なかったことになる）
 	@Transactional
 	public CardResponse move(Long id, MoveCardRequest request) {
+		lockBoard();
 		Card card = cardRepository.findById(id).orElseThrow(() -> new CardNotFoundException(id));
 		String fromStatus = card.getStatus();
 		String toStatus = request.status();
@@ -99,6 +103,7 @@ public class CardService {
 		if (!STATUS_ORDER.contains(status)) {
 			throw new InvalidColumnException(status);
 		}
+		lockBoard();
 		List<Card> cards = new ArrayList<>(cardRepository.findByStatusOrderByPositionAscIdAsc(status));
 		cards.sort(comparatorFor(by));
 		renumber(cards, status);
@@ -117,6 +122,12 @@ public class CardService {
 			case "createdAt" -> Comparator.comparing(Card::getCreatedAt);
 			default -> throw new IllegalArgumentException("知らない基準: " + by);
 		};
+	}
+
+	// 並びを変える処理は、最初にこれを呼ぶ。同時に来た処理は、ここで 1 つずつ順番待ちになる。
+	// （待たずに進むと、position が重複したり、デッドロックで 500 になったり、古い値で上書きされたりする）
+	private void lockBoard() {
+		cardRepository.lockBoard();
 	}
 
 	private void renumber(List<Card> cards, String status) {

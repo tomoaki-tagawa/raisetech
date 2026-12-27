@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
@@ -19,6 +20,7 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
+import org.mockito.InOrder;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -377,6 +379,91 @@ class CardServiceTest {
 		void invalidColumn() {
 			assertThatThrownBy(() -> cardService.sort("xxx", "title")).isInstanceOf(InvalidColumnException.class);
 			verifyNoInteractions(cardRepository);
+		}
+	}
+
+	@Nested
+	@DisplayName("同時操作への備え（並びを変える処理は、最初に順番待ちの札を取る）")
+	class Locking {
+
+		private InOrder lockThenRead() {
+			return inOrder(cardRepository);
+		}
+
+		@Test
+		@DisplayName("登録：札 → 末尾の位置を調べる")
+		void create() {
+			when(cardRepository.saveAndFlush(any(Card.class))).thenAnswer(invocation -> {
+				Card saved = invocation.getArgument(0);
+				ReflectionTestUtils.setField(saved, "createdAt", Instant.parse("2026-12-20T00:00:00Z"));
+				return saved;
+			});
+
+			cardService.create(new CreateCardRequest("x", null, null, null, null));
+
+			InOrder order = lockThenRead();
+			order.verify(cardRepository).lockBoard();
+			order.verify(cardRepository).nextPosition("todo");
+		}
+
+		@Test
+		@DisplayName("編集：札 → カードを読む")
+		void update() {
+			when(cardRepository.findById(7L)).thenReturn(Optional.of(CardFixtures.card(7, "x", "todo", 0)));
+
+			cardService.update(7L, new UpdateCardRequest("y", null, "low", null));
+
+			InOrder order = lockThenRead();
+			order.verify(cardRepository).lockBoard();
+			order.verify(cardRepository).findById(7L);
+		}
+
+		@Test
+		@DisplayName("削除：札 → カードを読む")
+		void delete() {
+			when(cardRepository.findById(7L)).thenReturn(Optional.of(CardFixtures.card(7, "x", "todo", 0)));
+
+			cardService.delete(7L);
+
+			InOrder order = lockThenRead();
+			order.verify(cardRepository).lockBoard();
+			order.verify(cardRepository).findById(7L);
+		}
+
+		@Test
+		@DisplayName("移動：札 → カードを読む")
+		void move() {
+			Card card = CardFixtures.card(7, "x", "todo", 0);
+			when(cardRepository.findById(7L)).thenReturn(Optional.of(card));
+			when(cardRepository.findByStatusOrderByPositionAscIdAsc("todo")).thenReturn(List.of(card));
+
+			cardService.move(7L, new MoveCardRequest("todo", 0));
+
+			InOrder order = lockThenRead();
+			order.verify(cardRepository).lockBoard();
+			order.verify(cardRepository).findById(7L);
+		}
+
+		@Test
+		@DisplayName("並び替え：札 → 列のカードを読む")
+		void sort() {
+			when(cardRepository.findByStatusOrderByPositionAscIdAsc("todo")).thenReturn(List.of());
+
+			cardService.sort("todo", "title");
+
+			InOrder order = lockThenRead();
+			order.verify(cardRepository).lockBoard();
+			order.verify(cardRepository).findByStatusOrderByPositionAscIdAsc("todo");
+		}
+
+		@Test
+		@DisplayName("一覧（読むだけ）は、札を取らない（待たされない）")
+		void findAllDoesNotLock() {
+			when(cardRepository.findAll()).thenReturn(List.of());
+
+			cardService.findAll();
+
+			verify(cardRepository, never()).lockBoard();
 		}
 	}
 }
